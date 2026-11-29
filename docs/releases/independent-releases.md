@@ -196,7 +196,7 @@ Preflight admits prepared tools. Release validation adopts Toko Tooling's
 CI and release selection. Shared's roster helper admits the projected Cargo group
 names; neither caller parses Make recipes or maintains another stage list.
 Both paths use `compiler-check` for compiler admission. Repository CI covers
-both libraries on all three required hosts.
+both libraries on Linux x86_64 and Apple Silicon.
 
 Releases always select the requested independent package. Fresh common checks
 admit the dependency-free architecture, shared manifests, lock and tool selection;
@@ -215,7 +215,7 @@ The local mapping retains these product obligations for
 | Metrics | All-feature native/Wasm lint/docs, all-feature tests and archive; public API/persistence client tests, dependency-free feature graphs and allocator-free Wasm linking. `recording` remains an explicitly selected feature. |
 | Logging | All-target native and Wasm-library lint, native/Wasm docs, engine/example/doctests and archive; dependency-free graphs on both targets. |
 | Reverse consumers | Metrics attribution/recording/reset contracts remain with the application tree under the [downstream contract checks](../architecture/extraction.md#downstream-contract-checks). Canic's adapter owns reporting; Storage owns governed persistence. The [0.29 API inventory](../architecture/metrics-api.md) tracks concrete consumer repairs. No owning acceptance is inferred from a core gate. |
-| Hosts and installed artifacts | Linux x86_64, macOS x86_64 and macOS arm64 retain their [native CI obligations](../development/hosts.md). These libraries install no CLI or endpoint. Cargo archive verification and selected-package registry/source readback remain separate release/publication requirements. |
+| Hosts and installed artifacts | Linux x86_64 and macOS arm64 retain their [native CI obligations](../development/hosts.md). These libraries install no CLI or endpoint. Cargo archive verification and selected-package registry/source readback remain separate release/publication requirements. |
 | Shared and unknown inputs | Fresh common admission plus the selected product during release; both products in CI. Unknown package membership refuses. External contract changes still require review by their owners. |
 
 The group-validation adoption itself altered no library API or retained-data
@@ -677,7 +677,7 @@ stage receipts. Shared owns execution, source observations and sealed evidence.
 
 Ordinary development runs the affected named package tests. `make ci` runs the
 three stages with workspace scope, then `package-check`; it cannot inherit a
-narrow release scope. The hosted workflow retains Linux and both macOS hosts,
+narrow release scope. The hosted workflow retains Linux x86_64 and Apple Silicon,
 independent security scanning and bounded setup/failure diagnostics. Its optional
 manual tooling input runs tooling qualification once on Linux.
 

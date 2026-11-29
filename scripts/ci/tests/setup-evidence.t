@@ -40,6 +40,7 @@ my $code=q{
 is(run('failure.out',$^X,$helper,'target/evidence/native-ci','host-tools',$^X,'-e',$code),43,
     'setup failure retains the original status');
 my $log=read_file('target/evidence/native-ci/.setup/host-tools.log');
+ok(!-e 'target/evidence/native-ci/host-tools.log','setup writes only the canonical phase log');
 my $meta=decode_json(read_file('target/evidence/native-ci/.setup/host-tools.json'));
 is($meta->{status},43,'hidden attempt records original status');
 ok($meta->{bounded},'bounded diagnostic retention is explicit');

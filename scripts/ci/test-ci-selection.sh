@@ -16,7 +16,10 @@ jq -e '
   all(.native; .needs == "changes" and
     (.if | contains("always()")) and
     (.env.CI_SCOPE | contains("needs.changes.result == '\''success'\''") and endswith("'\''full'\'' }}"))) and
-  (.native.strategy.matrix.include | length == 3) and
+  (.native.strategy.matrix.include == [
+    {"runner": "ubuntu-24.04", "os": "Linux", "architecture": "x86_64"},
+    {"runner": "macos-15", "os": "Darwin", "architecture": "arm64"}
+  ]) and
   all(.native.steps[];
     (.if | contains("env.CI_SCOPE")))
 ' "$fixture/jobs.json" > /dev/null

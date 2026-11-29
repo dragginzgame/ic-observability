@@ -2,6 +2,11 @@
 
 ## State and next action
 
+The working tree selects Toko Tooling **0.47.0** and a Linux x86_64 and
+Apple Silicon CI matrix. The new snapshot has local Linux qualification and
+retains 57 entrypoints and 111 files. Native diagnostics use canonical
+`.setup/` logs for both early and late failures.
+
 **Metrics 0.30.23 and Logging 0.26.0 are published and independently verified.**
 Batches `batch-QCRaus2d` and `batch-U8ydQ_oX` delivered Toko Tooling **0.46.5**
 and [#141 — Support a single retained-byte budget and constant-time usage for Log](https://github.com/dragginzgame/ic-observability/issues/141).
@@ -11,8 +16,7 @@ owns the exact release identities and evidence. The
 [rules and hygiene report](../reports/audits/2026/11/26/hygiene-adoption/01/report.md)
 records the snapshot and local qualification. Hosted CI runs asynchronously.
 
-The snapshot retains 56 entrypoints and 112 files. Rust **1.100.0** and the
-qualified tools remain selected.
+Rust **1.100.0** and the qualified tools remain selected.
 
 The [0.46.4 delivery record](../releases/independent-releases.md#tooling-0464-delivery--2026-11-25)
 retains the Metrics 0.30.22 and Logging 0.25.21 identities. The
@@ -60,8 +64,8 @@ consumer. Review the current Storage contract before planning a governed adapter
 
 IC Build 0.83.0 and cargo-sort-derives 0.14.1 remain the qualified selections.
 The [0.45.13 review](../reports/audits/2026/11/19/hygiene-adoption/01/report.md)
-records the optional supplier refresh disposition. CI covers both packages on
-three hosts. Fresh admission, strict lint and selected-package product checks
+records the optional supplier refresh disposition. Fresh admission, strict lint
+and selected-package product checks
 belong to the [release plan](../releases/independent-releases.md#release-stage-ownership-and-triggers).
 Tooling qualification is separate. Stage and version-proof reuse remain disabled.
 

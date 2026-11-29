@@ -6,6 +6,16 @@ Shared Metrics/Logging release history through 0.23.0 remains once in the
 Logging's independent release series begins at 0.23.1. Future Logging notes
 belong here.
 
+## [0.26.1] - Unreleased
+
+### 🛠️ Tooling
+
+- Adopt Toko Tooling 0.47.0 and run native CI on Linux x86-64 and Apple Silicon.
+- Archive canonical setup logs once per native evidence archive while preserving
+  failure status and recovery collection.
+  [#142 — Remove duplicate setup logs after migrating native evidence readers](https://github.com/dragginzgame/ic-observability/issues/142)
+- Keep the qualified IC Build 0.83.0 editor. Defer 0.87.8 to release-editor qualification.
+
 ## [0.26.0] - 2026-11-26
 
 ### ⚠️ Breaking

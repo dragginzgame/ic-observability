@@ -100,9 +100,6 @@ jobs:
           - runner: ubuntu-24.04
             os: Linux
             architecture: x86_64
-          - runner: macos-15-intel
-            os: Darwin
-            architecture: x86_64
           - runner: macos-15
             os: Darwin
             architecture: arm64

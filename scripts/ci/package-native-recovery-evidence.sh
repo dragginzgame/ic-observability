@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # Metrics owns this full native recovery archive, including hidden Git state.
-# Sanitized diagnostics are published separately through Shared Tooling.
+# Sanitized diagnostics are collected separately from this full recovery tree.
 [[ $# == 2 ]] || { echo 'usage: package-native-recovery-evidence.sh EVIDENCE OUTPUT' >&2; exit 2; }
 evidence="$1" output="$2"
 [[ -d "$evidence" && ! -L "$evidence" && -n "$output" && "$output" != */ ]] || exit 2

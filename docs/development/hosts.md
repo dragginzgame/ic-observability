@@ -3,10 +3,9 @@
 | Native host | Required support | Configured runner |
 | --- | --- | --- |
 | Linux x86_64 | Library build and development tooling | `ubuntu-24.04` |
-| macOS Intel | Library build and development tooling | `macos-15-intel` |
 | macOS Apple Silicon | Library build and development tooling | `macos-15` |
 
-All three hosts run the product suite. Bash 3.2 checks on Linux and Wasm
+Both hosts run the product suite. Bash 3.2 checks on Linux and Wasm
 cross-compilation do not establish native macOS acceptance. Routine CI retains
 the latest workflow/ref run through cancellation; a cancelled run never qualifies
 its source. Native jobs have a 60-minute budget for cold setup and validation.
@@ -310,7 +309,7 @@ The former minimum/development duplication is consolidated as follows:
 | Public doctests | Workspace all-features `test` executes both packages' doctests |
 | Package archives | `package-check` prepares and verifies both package archives |
 
-The native matrix still covers Linux x86_64, macOS x86_64 and macOS arm64.
+The native matrix still covers Linux x86_64 and macOS arm64.
 Service owners retain browser/schema qualification. No required-check dependency in this
 repository selects the retired compiler-only job. Optional installed-runtime evidence
 retains its own tooling and scope. Historical evidence keeps its original compiler.
@@ -448,7 +447,7 @@ admits tools, pins and formatting before the native/Wasm Clippy gate. Clippy
 denies warnings and runs before test suites, documentation builds and dependency
 qualification fixtures. The complete gate checks both workspace libraries' builds,
 docs and tests. The retired TypeScript job has no enforced required-check
-reference on main; native CI retains its three hosts. Strict native all-target and Wasm library Clippy supply
+reference on main. Strict native all-target and Wasm library Clippy supply
 CI type checking; `make check` and `make check-wasm` remain focused entrypoints.
 The workspace currently contains two libraries. If other Wasm targets
 are added, extend the Clippy target selection to preserve their CI coverage.
@@ -480,7 +479,7 @@ The Make smoke parses the actual consumer and tests exported publication-mode
 overrides, automatic single-group capture, retired-setting and explicit-empty
 roster refusal, and missing/unknown group refusal. Runner sentinels stop before candidate creation,
 compiler or upload effects.
-Native CI runs it before tool installation on all three declared hosts, including
+Native CI runs it before tool installation on both declared hosts, including
 macOS's system Make. To qualify another already prepared Make binary directly,
 run `bash scripts/ci/check-setup-smoke.sh /absolute/path/to/make`; this does not
 install or select another workspace tool. A Linux parser check does not establish
@@ -550,8 +549,10 @@ collection and failure propagation, not hosted upload/retrieval.
 
 Once the native gate actually runs, `native-ci.tar.gz` and its checksum retain
 full scratch and hidden Git recovery state under the existing custody contract.
-The separate diagnostic artifact selects top-level identities and logs before
-full recovery packaging, so an outer archive failure leaves readable diagnostics.
+The separate diagnostic archive includes the same canonical `.setup/` log and
+status pairs alongside the selected top-level identities and native gate log.
+It is published before full recovery packaging, so a packaging failure leaves
+readable diagnostics.
 The full recovery upload is skipped when setup prevents the native gate running.
 
 Toko Tooling owns generic installer, formatting, metadata, release-engine and
@@ -597,8 +598,8 @@ scratch tree, hidden Git recovery state and top-level checksum inventory. Its
 round-trip fixture checks payloads, containment, occupied destinations and retained
 inputs/partial output after inventory, tar or checksum failure. After the native
 gate runs, the workflow
-publishes diagnostics first; fatal collector status stops the outer archive,
-while partial collection keeps that archive and remains nonzero.
+publishes diagnostics first and still attempts the outer archive if collection
+fails. The first collection failure takes precedence over a packaging failure.
 Readable diagnostics must survive an outer-archive failure. Formatter logs outside
 scratch remain covered; early setup uses the bounded collection path above.
 Both uploads disable ZIP
@@ -607,7 +608,7 @@ remain unchanged.
 
 ### Compiler evidence
 
-The native job records compiler admission in `target/evidence/native-ci/compiler.txt`
+The native job records compiler admission in `target/evidence/native-ci/.setup/compiler.log`
 before managed-tool preparation or application compilation. Its outcome is
 included in diagnostic and recovery archives, including partial output on failure.
 The allocator-free Wasm is retained inside the full native recovery archive after

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared companions: vendor/toko-tooling/scripts/ci/collect-native-diagnostics.sh scripts/ci/package-native-recovery-evidence.sh vendor/toko-tooling/ci/tool-versions.env vendor/toko-tooling/ci/ic-tools.tsv
+# Shared companions: scripts/ci/setup-evidence.pl scripts/ci/package-native-recovery-evidence.sh vendor/toko-tooling/scripts/ci/collect-tool-evidence.sh vendor/toko-tooling/scripts/ci/formatting-evidence.sh vendor/toko-tooling/scripts/ci/archive-evidence.sh vendor/toko-tooling/ci/tool-versions.env vendor/toko-tooling/ci/ic-tools.tsv
 set -euo pipefail
 [[ $# == 0 ]] || { echo 'usage: collect-native-evidence.sh (workflow outcomes in environment)' >&2; exit 2; }
 root="${BASH_SOURCE[0]}"
@@ -22,16 +22,32 @@ printf 'native=%s\ninputs=%s\ntools=%s\nhost=%s\ncompiler=%s\ntoolchain=%s\nprer
     "$PREREQUISITES_OUTCOME" "$HOST_TOOLS_OUTCOME" "$TOOL_INPUT_OUTCOME" "$APPLICATION_OUTCOME" \
     "$SETUP_OUTCOME" \
     > target/evidence/native-ci/outcome.txt
-# Keep the sanitized diagnostic roster separate from full recovery custody.
+# Publish readable diagnostics before collecting recovery-only inputs.
+collect_recovery_inputs() {
+    local evidence="$PWD/target/evidence/native-ci" diagnostics status=0
+    if [[ "$TOOLS_OUTCOME" == failure || "$HOST_TOOLS_OUTCOME" == failure ]]; then
+        diagnostics="$(mktemp -d "$evidence/tool-evidence.XXXXXX")" || return 2
+        bash vendor/toko-tooling/scripts/ci/collect-tool-evidence.sh "$evidence/tool-candidates.tar.gz" \
+            "$PWD" "$diagnostics" full "$PWD/vendor/toko-tooling/ci/tool-versions.env" \
+            "$PWD/vendor/toko-tooling/ci/ic-tools.tsv" > /dev/null || status=$?
+        [[ "$status" != 2 ]] || return 2
+    fi
+    # shellcheck source=vendor/toko-tooling/scripts/ci/formatting-evidence.sh
+    source vendor/toko-tooling/scripts/ci/formatting-evidence.sh
+    select_formatting_evidence "${RUNNER_TEMP:-${TMPDIR:-/tmp}}" || return 2
+    if [[ ${#formatting_evidence[@]} != 0 ]]; then
+        bash vendor/toko-tooling/scripts/ci/archive-evidence.sh "$evidence/formatting-logs.tar.gz" \
+            "${formatting_evidence[@]}" || return 2
+    fi
+    return "$status"
+}
 collection_status=0
-collection_outcome="$TOOLS_OUTCOME"
-if [[ "$HOST_TOOLS_OUTCOME" == failure ]]; then collection_outcome=failure; fi
-bash vendor/toko-tooling/scripts/ci/collect-native-diagnostics.sh \
-    "$PWD" "$PWD/target/evidence/native-ci" target/evidence/native-diagnostics.tar.gz \
-    "${RUNNER_TEMP:-${TMPDIR:-/tmp}}" "$collection_outcome" \
-    "$PWD/vendor/toko-tooling/ci/tool-versions.env" "$PWD/vendor/toko-tooling/ci/ic-tools.tsv" \
-    inputs.txt source-commit.txt source-files.nul source-sha256.txt outcome.txt \
-    compiler.txt setup-smoke.log prerequisites.log host-tools.log tools-setup.log tools-check.log tool-versions.txt application-sources.log native-ci.log || collection_status=$?
+if perl scripts/ci/setup-evidence.pl --collect-native target/evidence/native-ci \
+    target/evidence/native-diagnostics.tar.gz; then
+    collect_recovery_inputs || collection_status=$?
+else
+    collection_status=2
+fi
 # Attempt recovery packaging even after collection fails, preserving the first error.
 archive_status=0
 bash scripts/ci/package-native-recovery-evidence.sh \
