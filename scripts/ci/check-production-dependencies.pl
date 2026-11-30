@@ -41,8 +41,6 @@ for my $package (@{$metadata->{packages}}) {
     ref($features) eq 'HASH' or die "missing declared features\n";
     @{$features->{default} // []} == 0
         or die "$name has unapproved default features\n";
-    !exists($features->{'native-wire'})
-        or die "$name declares the retired native-wire feature\n";
     for my $dependency (@{$package->{dependencies}}) {
         $dependency->{name} !~ /\Aic-wire(?:-|\z)/
             or die "$name directly depends on Wire: $dependency->{name}\n";

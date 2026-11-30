@@ -77,11 +77,6 @@ sed 's/default = \[\]/default = ["recording"]/' "$fixture/workspace/crates/ic-me
 mv "$fixture/candidate" "$fixture/workspace/crates/ic-metrics/Cargo.toml"
 check_case default-metadata 'ic-metrics has unapproved default features'
 
-reset_case
-awk '{ print } /^recording =/ { print "native-wire = []" }' "$fixture/workspace/crates/ic-metrics/Cargo.toml" > "$fixture/candidate"
-mv "$fixture/candidate" "$fixture/workspace/crates/ic-metrics/Cargo.toml"
-check_case retired-feature 'ic-metrics declares the retired native-wire feature'
-
 # Wire is forbidden even as an inactive target/optional or development input.
 package ic-wire
 for table in dependencies dev-dependencies build-dependencies "target.'cfg(target_os = \"none\")'.dependencies"; do

@@ -354,9 +354,9 @@ adapter ordering check uses `--manifest-order-grouped` against its current or
 selected committed source. No paired formatter override is needed here.
 
 `make production-dependencies-check` admits both libraries through successful
-locked Cargo metadata. Neither library admits normal/build dependencies. Local features may compose
-local switches, never forward dependency features. The retired `native-wire`
-feature and all Wire-family dependencies, including development inputs, refuse.
+locked Cargo metadata. Neither library admits normal/build dependencies. Local
+features may compose local switches and cannot forward dependency features.
+The checker rejects all direct Wire-family dependencies, including development inputs.
 Metrics has no recorder Serde implementation or transport dependency.
 Other normal/build dependencies are rejected, including optional and inactive
 target-specific entries.

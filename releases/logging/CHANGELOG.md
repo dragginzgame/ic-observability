@@ -6,6 +6,14 @@ Shared Metrics/Logging release history through 0.23.0 remains once in the
 Logging's independent release series begins at 0.23.1. Future Logging notes
 belong here.
 
+## [0.26.2] - Unreleased
+
+### 🛠️ Tooling
+
+- Remove the feature-name ban and keep the Wire dependency declaration checks.
+  [#143 — Remove the native-wire spelling ban and its synthetic regression fixture](https://github.com/dragginzgame/ic-observability/issues/143)
+- Keep the qualified IC Build 0.83.0 editor. Defer 0.87.8 to release-editor qualification.
+
 ## [0.26.1] - 2026-11-29
 
 ### 🛠️ Tooling
