@@ -476,8 +476,9 @@ fallback for shared or uncertain changes. Package Cargo recipes use the admitted
 scope; plain `make ci` forces workspace scope even through recursive Make
 overrides. Neither group requires Node/npm tooling.
 The Make smoke parses the actual consumer and tests exported publication-mode
-overrides, automatic single-group capture, retired-setting and explicit-empty
-roster refusal, and missing/unknown group refusal. Runner sentinels stop before candidate creation,
+overrides, automatic single-group capture and runner arguments, explicit-empty
+roster refusal, and missing or unknown group refusal. Toko Tooling owns rejection
+of retired release settings. Runner sentinels stop before candidate creation,
 compiler or upload effects.
 Native CI runs it before tool installation on both declared hosts, including
 macOS's system Make. To qualify another already prepared Make binary directly,

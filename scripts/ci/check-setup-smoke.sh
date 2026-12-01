@@ -86,15 +86,6 @@ status=0
 probe_make release-patch RELEASE_GROUPS= > "$fixture/empty-roster.log" 2>&1 || status=$?
 [[ "$status" == 2 && ! -s "$SETUP_SMOKE_ARGS" ]]
 grep -Fq 'A selected release group requires batch capture' "$fixture/empty-roster.log"
-# Old operator settings must refuse rather than silently narrowing the roster
-# or omitting publication. Exercise this actual Make boundary before any runner.
-for setting in RELEASE_FROZEN_GROUPS RELEASE_FROZEN_PUBLISH_TARGET RELEASE_FROZEN_SETUP_TARGET RELEASE_FROZEN_SETUP_MODE FROZEN_RELEASE_ACTIVE; do
-    : > "$SETUP_SMOKE_ARGS"
-    status=0
-    probe_make release-patch "$setting=" > "$fixture/retired-$setting.log" 2>&1 || status=$?
-    [[ "$status" == 2 && ! -s "$SETUP_SMOKE_ARGS" ]]
-    grep -Fq "Retired release settings: $setting;" "$fixture/retired-$setting.log"
-done
 for selection in missing unknown roster; do
     group=metrics roster=metrics
     case "$selection" in missing) group='' roster='' ;; unknown) group=unknown roster=unknown ;; roster) roster=metrics,unknown ;; esac

@@ -6,6 +6,17 @@ Shared Metrics/Logging release history through 0.23.0 remains once in the
 Logging's independent release series begins at 0.23.1. Future Logging notes
 belong here.
 
+## [0.26.3] - Unreleased
+
+### 🛠️ Tooling
+
+- Leave retired release variable checks to Toko Tooling and keep the consumer's
+  group selection, runner argument, roster, and publication probes.
+  [#144 — Remove the consumer smoke-test loop for retired release variable names](https://github.com/dragginzgame/ic-observability/issues/144)
+- Keep Toko Tooling 0.47.0 and IC Build 0.83.0 for this release. Defer Toko
+  Tooling 0.47.1 to the next snapshot adoption and IC Build 0.87.8 to
+  release-editor qualification.
+
 ## [0.26.2] - 2026-11-30
 
 ### 🛠️ Tooling
