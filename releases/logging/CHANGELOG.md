@@ -6,6 +6,15 @@ Shared Metrics/Logging release history through 0.23.0 remains once in the
 Logging's independent release series begins at 0.23.1. Future Logging notes
 belong here.
 
+## [0.26.4] - Unreleased
+
+### 🛠️ Tooling
+
+- Adopt Toko Tooling 0.47.3 and its publication hook context.
+- Remove the retired qualification root from the native-source fixture.
+  [#145 — Remove the retired qualification-root specimen from native source tests](https://github.com/dragginzgame/ic-observability/issues/145)
+- Keep the qualified IC Build 0.83.0 editor. Defer 0.87.8 to release-editor qualification.
+
 ## [0.26.3] - 2026-12-01
 
 ### 🛠️ Tooling
