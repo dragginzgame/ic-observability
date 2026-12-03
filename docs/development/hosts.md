@@ -471,10 +471,10 @@ Use `make release-batch-resume RELEASE_GROUP=logging BATCH=batch-XXXXXXXX` for
 batch recovery. Earlier standalone attempts retain their recorded adapter and
 exact-version recovery contract.
 Standard release preflight first runs `setup-smoke-check`. Release validation
-selects the qualified [group plan](../releases/independent-releases.md), with full workspace
-fallback for shared or uncertain changes. Package Cargo recipes use the admitted
-scope; plain `make ci` forces workspace scope even through recursive Make
-overrides. Neither group requires Node/npm tooling.
+selects the qualified [group plan](../releases/independent-releases.md), including
+for shared inputs. Package Cargo recipes use the admitted scope. Plain `make ci`
+forces workspace scope even through recursive Make overrides. Neither group
+requires Node/npm tooling.
 The Make smoke parses the actual consumer and tests exported publication-mode
 overrides, automatic single-group capture and runner arguments, explicit-empty
 roster refusal, and missing or unknown group refusal. Toko Tooling owns rejection

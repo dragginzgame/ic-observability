@@ -5,6 +5,14 @@ Shared Metrics/Logging release history through 0.23.0 remains once in the
 [shared historical ledger](../history.md#0230---2026-10-31).
 Metrics and Logging each own their package version and release notes.
 
+## [0.30.28]
+
+### 📚 Documentation
+
+- Put current Metrics release and publication commands in the maintainer
+  guide and link completed deliveries from a history index.
+  [#146 — Separate the Metrics and Logging release guide from delivery history](https://github.com/dragginzgame/ic-observability/issues/146)
+
 ## [0.30.27] - 2026-12-02
 
 ### 🛠️ Tooling

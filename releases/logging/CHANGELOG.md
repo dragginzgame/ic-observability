@@ -6,6 +6,14 @@ Shared Metrics/Logging release history through 0.23.0 remains once in the
 Logging's independent release series begins at 0.23.1. Future Logging notes
 belong here.
 
+## [0.26.5]
+
+### 📚 Documentation
+
+- Put current Logging release and publication commands in the maintainer
+  guide and link completed deliveries from a history index.
+  [#146 — Separate the Metrics and Logging release guide from delivery history](https://github.com/dragginzgame/ic-observability/issues/146)
+
 ## [0.26.4] - 2026-12-02
 
 ### 🛠️ Tooling

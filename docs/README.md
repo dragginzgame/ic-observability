@@ -22,6 +22,7 @@ historical adapters. Both observability libraries are dependency-free in product
 - [Host guide](development/hosts.md): focused commands, prepared tools and evidence limits.
 - [Independent releases](releases/independent-releases.md): explicit group selection,
   publication and recovery.
+- [Delivery history](releases/delivery-history.md) records completed batches and qualification.
 - [Current handoff](status/current.md): local work and retained recovery state.
 - [Changelogs](../CHANGELOG.md): independent ledgers and coordinated history.
 - [Evidence index](evidence/README.md) and [release receipts](evidence/releases/README.md):

@@ -23,7 +23,7 @@ unrelated identities/lock entries. Actual Make leaf routing passed with Cargo
 effects substituted. Snapshot/tool admission, pin/format checks, live production
 boundaries, local links and diff checks passed. The subsequent authorized delivery published Metrics 0.30.12 and Logging
 0.25.11 after both selected release plans and independent registry readback passed;
-see the [delivery record](../releases/independent-releases.md#tooling-0450-delivery--2026-11-18).
+see the [delivery record](../releases/delivery-history.md#tooling-0450-delivery--2026-11-18).
 Product Rust, APIs and unrelated dependencies remain unchanged. Hosted CI is
 asynchronous. Historical timings and recovery records retain their original scope.
 
@@ -36,7 +36,7 @@ authenticated 0.44.11 exporter. Preview selected only those two obsolete files;
 bytes are unchanged. Preview, installation and offline admission are recorded
 under `target/qualification/issue136-rebuild/`. No tool setup was needed for deletion. Metrics 0.30.11 and Logging 0.25.10
 subsequently passed fresh release validation and registry readback; see the
-[live delivery record](../releases/independent-releases.md#live-delivery--2026-11-17).
+[live delivery record](../releases/delivery-history.md#live-delivery--2026-11-17).
 
 ## Delivered 0.44.11 selection
 

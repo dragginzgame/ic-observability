@@ -6,10 +6,10 @@ application-selected crates.
 The [documentation index](docs/README.md) separates product contracts, development
 commands, shared tooling references and historical evidence.
 
-| Crate | Responsibility | Status |
+| Crate | Responsibility | Release group |
 | --- | --- | --- |
-| [ic-metrics](crates/ic-metrics/README.md) | Application instrumentation and optional bounded heap recording | Independent Metrics release group |
-| [ic-logging](crates/ic-logging/README.md) | Bounded heap logs, UTF-8-safe truncation, explicit age retention and scan-bounded cursor pages | Heap engine with validated checkpoint restoration |
+| [ic-metrics](crates/ic-metrics/README.md) | Application instrumentation and optional bounded heap recording | `metrics` |
+| [ic-logging](crates/ic-logging/README.md) | Bounded heap logs, UTF-8-safe truncation, explicit age retention and scan-bounded cursor pages | `logging` |
 
 The workspace is the renamed IC Metrics repository. It shares one catalog,
 lockfile and compiler policy, with independent `metrics` and `logging` release
@@ -27,12 +27,12 @@ logging without Canic. The
 [byte-budgeted export example](crates/ic-logging/examples/byte-budgeted-export/main.rs)
 checks exact UTF-8 row lengths before writing accepted rows into a bounded response,
 with typed oversized-row errors and cursor continuation.
-For the currently published Metrics API and separately selected heap logs:
+Select the libraries in your Cargo manifest.
 
 ```toml
 [dependencies]
 ic-metrics = "0.30"
-ic-logging = "0.25"
+ic-logging = "0.26"
 ```
 
 Enable `recording` for bounded Metrics retention. Metrics follows
@@ -50,38 +50,14 @@ dependency. See the [Logging boundary](docs/architecture/logging.md) and the
 
 ## Release and package publication
 
-Metrics and Logging use independent release groups in one workspace. Release,
-resume and publication require an explicit `RELEASE_GROUP=metrics` or `logging`,
-supplied on the command line or in the environment. Registry publication is a
-separate maintainer action and selects only the chosen group's package:
+Use `RELEASE_GROUP=metrics` for `ic-metrics` and `RELEASE_GROUP=logging`
+for `ic-logging`. Each group advances its own version and ledger. Git delivery
+captures committed source and validates the selected package. Use an explicit
+publication command or batch publication target to upload that group's package
+to crates.io.
 
-```sh
-make publish-check RELEASE_GROUP=metrics
-# After reviewing the dry run, upload within the authorized delivery scope:
-make publish-verified RELEASE_GROUP=metrics
-# Logging:
-make publish-check RELEASE_GROUP=logging
-```
-
-Any `PACKAGE` override must belong to the selected group. See
-[independent releases](docs/releases/independent-releases.md) for version/ledger
-ownership, selected validation work, measured stage costs and phase-specific recovery.
-Each command runs the native/Wasm Clippy gate before Cargo publication. Neither
-package depends on the other, so there is no publication-order dependency.
-Toko Tooling owns package-selection mechanics and dispatch. This repository
-declares its group policy, registry and validation target. Exact versions come
-from locked offline workspace metadata; undeclared
-packages are refused. Selection and attempt evidence is retained under
-`target/publication`, including failed commands. Reconcile that evidence and the
-registry before selecting another upload after a failure.
-Consumers needing a new Logging API must select a version actually available in
-the registry; a merged PR or workspace release tag alone does not supply it.
-Uploads require a clean checkout of the selected group's annotated release tag,
-with that exact tag already present in the declared GitHub repository.
-`publish-verified` delegates to the existing publisher, then verifies non-yanked
-registry metadata, the downloaded archive checksum and its clean source provenance.
-`make verify-publication RELEASE_GROUP=metrics` repeats readback only. A failed
-readback never retries the upload; retain and reconcile the separate receipts.
+See the [independent release guide](docs/releases/independent-releases.md) for
+commands, validation stages, publication prerequisites and recovery.
 
 ## Development
 
