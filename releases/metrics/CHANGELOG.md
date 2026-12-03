@@ -12,6 +12,9 @@ Metrics and Logging each own their package version and release notes.
 - Put current Metrics release and publication commands in the maintainer
   guide and link completed deliveries from a history index.
   [#146 — Separate the Metrics and Logging release guide from delivery history](https://github.com/dragginzgame/ic-observability/issues/146)
+- Link the current handoff to the installed tooling snapshot and date the
+  recorded Linux qualification.
+  [#147 — Remove the stale tooling version from the current handoff](https://github.com/dragginzgame/ic-observability/issues/147)
 
 ## [0.30.27] - 2026-12-02
 
