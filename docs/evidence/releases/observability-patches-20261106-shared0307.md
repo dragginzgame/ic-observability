@@ -15,7 +15,7 @@ Tags are `metrics-v0.29.5` and `logging-v0.24.10`. Each release changed only its
 own manifest, root catalog version, lock entry and ledger. No library implementation,
 feature, external dependency selection, compiler or tool catalog changed. Frozen
 batches remain unqualified and are rejected by normal Make entrypoints; no managed
-delivery checkout was created. The [tooling summary](../tooling.md) owns the
+delivery checkout was created. The [tooling summary](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) owns the
 focused caller, Make 3.81 and unsupported-mode checks.
 
 Both plans selected full workspace scope because shared inputs changed. Every

@@ -275,8 +275,3 @@ Use focused fixtures when release or CI wiring changes.
 
 The broader standalone admission fixture and its generated consumer tests remain
 available for metadata or compatibility changes; they are not deployment gates.
-
-## Delivery history
-
-See the [delivery history index](delivery-history.md) for completed batches,
-qualification results and measured stage costs.

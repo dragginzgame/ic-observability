@@ -38,6 +38,6 @@ steps succeed on all three hosts. The full CI gate ran in its configured
 pipeline; no full local gate was invoked by this continuation.
 
 The earlier [histogram preparation](../metrics-history.md) and
-[Shared Tooling adoption](../tooling.md) retain their original source/input
+[Shared Tooling adoption](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) retain their original source/input
 scope. Publication and native arithmetic/tooling CI do not establish histogram
 cost, consumer adoption or actual IC instruction/cycle performance.

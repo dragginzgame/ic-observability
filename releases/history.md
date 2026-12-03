@@ -1309,7 +1309,7 @@ preserved; relative links are rebased for this historical location.
 
 - Use IC Host 0.14 for the private Wasm inspector, retaining its existing bounded
   inspection and report contracts. The published arithmetic library remains
-  dependency-free; [the dependency review](../docs/evidence/tooling.md)
+  dependency-free; [the dependency review](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md)
   covers the unchanged consumed APIs and Rust floors.
 
 ### Fixed

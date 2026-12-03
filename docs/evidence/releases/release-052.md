@@ -12,8 +12,8 @@ Seven Rust files, the application guide, original manifest, root README and
 license match released source. The packaged lock contains only Metrics 0.5.2.
 Arithmetic source is unchanged from 0.5.0.
 
-The release delivers the [Shared 0.3.2 and owned fixture repairs](../tooling.md)
-and separately [qualified private Host 0.12.2 selection](../tooling.md).
+The release delivers the [Shared 0.3.2 and owned fixture repairs](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md)
+and separately [qualified private Host 0.12.2 selection](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md).
 Its [exact-source CI](https://github.com/dragginzgame/ic-metrics/actions/runs/38052541381)
 passes Linux and both package floors; both macOS jobs remain queued. Downloaded
 Linux receipt `11670081928` verifies ZIP SHA-256

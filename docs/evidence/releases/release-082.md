@@ -29,5 +29,5 @@ Consumer qualification remains with its owning issues, including
 
 Official archives/index rows and CI/source observations are retained with
 [the subsequent decoder receipt](../metrics-history.md). The counter, tooling and
-[cleanup evidence](../tooling.md) preserve their earlier preparation scope;
+[cleanup evidence](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) preserve their earlier preparation scope;
 published metadata does not relabel those receipts as released-source CI.

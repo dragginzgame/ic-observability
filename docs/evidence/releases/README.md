@@ -5,7 +5,8 @@ source/tool selections and observed outcomes under the separate release and
 recovery contract. They are preserved during evidence compaction; they are not
 new qualification of later sources or a permanent raw-experiment archive.
 
-- [Latest delivery: Metrics 0.30.9 / Logging 0.25.9](toko04411-delivery-20261117.md)
+- [Archived delivery and qualification records, 2026-11-17 through 2026-11-26](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/releases/delivery-history.md)
+- [2026-11-17 delivery: Metrics 0.30.9 / Logging 0.25.9](toko04411-delivery-20261117.md)
 - [Earlier delivery: Metrics 0.30.8 / Logging 0.25.8](toko0442-delivery-20261115.md)
 - [Earlier delivery: Metrics 0.30.7 / Logging 0.25.7](toko0432-delivery-20261114.md)
 - [Earlier delivery: Metrics 0.30.6 / Logging 0.25.6](toko0430-delivery-20261114.md)

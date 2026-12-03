@@ -29,8 +29,8 @@ native qualification for
 
 The released 68-file snapshot selects Shared Tooling 0.1.19
 `a06e4719e3839b8eefcfb88ec8923aa88eb63ccc`; its earlier preparation remains
-bound in [adoption-029.md](../tooling.md). The subsequently reviewed policy
-adoption is separate in [adoption-0210.md](../tooling.md).
+bound in [adoption-029.md](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md). The subsequently reviewed policy
+adoption is separate in [adoption-0210.md](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md).
 
 The [new histogram replay](../metrics-history.md) is durably delivered at this
 source. An independently downloaded public archive matches SHA-256

@@ -28,9 +28,9 @@ The released 89-file snapshot selects Shared Tooling
 `3d33cd250fcae7dbe5cabe44b2abd6b2c91a1822`; its
 [exact CI](https://github.com/dragginzgame/shared-tooling/actions/runs/37900620129)
 now passes Linux, both native macOS hosts and lint/security. The separate
-[selection preparation](../tooling.md) retains its original local identities
+[selection preparation](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) retains its original local identities
 and removed-symbol inventory. The released lock also selects IC Host 0.8.8;
-[its independent review](../tooling.md) establishes focused Linux
+[its independent review](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) establishes focused Linux
 compatibility and unchanged frozen-Wasm reports, not consumer native completion.
 
 Downloads and comparisons remain under `target/evidence/release-0218/`. No source

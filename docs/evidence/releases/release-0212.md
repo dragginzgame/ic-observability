@@ -30,7 +30,7 @@ independently; it does not relabel this release's evidence.
 The released 72-file snapshot selects Shared Tooling 0.1.25
 `672ab4b8af50c75ed21a359ca5968682de83be94`. Its corrected runner, tooling LOC
 and tool-candidate archiver preparation remains bound to
-[adoption-0212.md](../tooling.md). The outer archive retains Git recovery
+[adoption-0212.md](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md). The outer archive retains Git recovery
 state rather than applying the tool-candidate helper's Git exclusion. Actual
 consumer native execution and downloaded round trips remain distinct from
 the helper's substitute/isolated Git fixtures and older release qualification.

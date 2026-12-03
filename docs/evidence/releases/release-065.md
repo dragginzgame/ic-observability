@@ -11,10 +11,10 @@ verifies as `6678e3dd82a101de7c9693dd51dcfb997fb4b4c052e003eaf6b30b74a12441b7`.
 All packaged arithmetic sources, the original manifest, root README and license
 match released source. Arithmetic is byte-identical to released 0.6.2.
 
-The release delivers [Shared Tooling 0.6.3 adoption](../tooling.md)
-and the separately reviewed [Host 0.14.0 selection](../tooling.md).
+The release delivers [Shared Tooling 0.6.3 adoption](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md)
+and the separately reviewed [Host 0.14.0 selection](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md).
 Its committed lock selects Host 0.14.0. The incoming uncommitted Host 0.14.1
-lock selection is [reviewed separately](../tooling.md); it is not
+lock selection is [reviewed separately](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md); it is not
 covered by this released-source verification or hosted run.
 
 [Exact-source CI](https://github.com/dragginzgame/ic-metrics/actions/runs/38150183645)

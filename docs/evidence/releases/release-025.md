@@ -8,7 +8,7 @@ Tag `v0.2.5`, local HEAD and remote main identify
 metadata select 0.2.5. The release contains the reviewed 57-file Shared Tooling
 snapshot at `25e7ce83149e081e4dcc52c55c33724e44153f2a` (0.1.14), including
 the Make execution guard and consumer fixture/source-receipt propagation.
-The [preparation record](../tooling.md) retains its original uncommitted scope.
+The [preparation record](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) retains its original uncommitted scope.
 
 ## Publication
 

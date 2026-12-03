@@ -12,7 +12,7 @@ verifies SHA-256
 Embedded Git identity, seven Rust files, application guide, original manifest,
 root README and license match the release. Its packaged lock contains only
 Metrics 0.3.4. Arithmetic source is unchanged from 0.3.3. The private workspace
-graph selects [separately qualified Host 0.9.5](../tooling.md).
+graph selects [separately qualified Host 0.9.5](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md).
 
 [Exact CI](https://github.com/dragginzgame/ic-metrics/actions/runs/37955395588)
 passes Linux native and both package floors; both macOS jobs remain queued at

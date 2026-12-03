@@ -12,7 +12,7 @@ verifies SHA-256
 Embedded Git identity, seven Rust files, application guide, original manifest,
 root README and license match the release. Its packaged lock contains only
 Metrics 0.3.5. Arithmetic source is unchanged from 0.3.4. The private graph
-selects [separately qualified Host 0.10.0](../tooling.md).
+selects [separately qualified Host 0.10.0](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md).
 
 [Exact CI](https://github.com/dragginzgame/ic-metrics/actions/runs/37963502940)
 passes Linux native and both package floors; both macOS jobs remain queued at
@@ -27,7 +27,7 @@ the Make execution include and probe are covered by source hashes.
 
 Inputs and verified receipts are under `target/evidence/release-035/`.
 The known command-line-hidden Make-mode gap remains documented in
-[the adoption record](../tooling.md) and
+[the adoption record](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) and
 [Shared #30](https://github.com/dragginzgame/shared-tooling/issues/30).
 Publication and Linux CI do not resolve it or supply complete native macOS
 acceptance. No release rerun or publication occurs during this verification.

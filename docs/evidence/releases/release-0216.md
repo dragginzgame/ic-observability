@@ -44,7 +44,7 @@ scope; the downloaded Metrics receipts qualify this consumer.
 
 This completes [#37](https://github.com/dragginzgame/ic-metrics/issues/37)'s
 released-source native/receipt acceptance. The original
-[snapshot preparation](../tooling.md), [Host dependency review](../tooling.md)
+[snapshot preparation](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md), [Host dependency review](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md)
 and [0.2.15 release](release-0215.md) keep their original identities. Downloads,
 comparisons and logs are under `target/evidence/release-0216/`. No full local gate,
 dependency update, package version change, commit, push, release, publication or

@@ -11,7 +11,7 @@ as `d0319a977ffa783597a869da473d9766fe37ca1d90b614edbf9f81d2e8dde42a`.
 The complete arithmetic source tree, original manifest, root README and license
 match released source. Arithmetic is byte-identical to released 0.6.2.
 
-The release delivers [Shared Tooling 0.5.0 adoption](../tooling.md), with
+The release delivers [Shared Tooling 0.5.0 adoption](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md), with
 the verified 96-file snapshot and shared-reference failure collection. The
 released private lock selects Host 0.13.1. The separate uncommitted Host 0.13.2
 lock selection is preserved and is not covered by these released-source checks.

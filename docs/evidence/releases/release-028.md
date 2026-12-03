@@ -19,14 +19,14 @@ and Linux MSRV at that exact source. This review verifies job outcomes, not
 independent authenticity of every uploaded artifact. The released 67-file
 snapshot selects Shared Tooling 0.1.18
 `a3430b34b32a60f3b245a2b4f7e2f5321556fe56`; preparation remains bound in
-[adoption-028.md](../tooling.md), without relabelling its earlier pending state.
+[adoption-028.md](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md), without relabelling its earlier pending state.
 
 The complete native matrix closes the owning adoption requirement in
 [#22](https://github.com/dragginzgame/ic-metrics/issues/22). Subsequently confirmed
 Rust-path, temporary-path and changelog-admission boundary defects are separate
 from those passing gates; their repair adoption belongs to
 [#23](https://github.com/dragginzgame/ic-metrics/issues/23) and
-[adoption-029.md](../tooling.md). A successful matrix does not prove cases its
+[adoption-029.md](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md). A successful matrix does not prove cases its
 fixtures did not cover.
 
 Arithmetic source and its consumer ownership contract are unchanged from 0.2.7.

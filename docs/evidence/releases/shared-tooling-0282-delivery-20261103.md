@@ -8,7 +8,7 @@ Delivered from the normal `/home/adam/projects/ic-observability` checkout on
 Implementation commit: `ae36ac071f5f2cacef7d449203ef06ad75107598`.
 It adopts Shared Tooling `v0.28.2`, revision
 `5cf67f81c50c56ac17389ae71a3a87d46e86e8a2`, with 148 verified snapshot files.
-[Implementation evidence](../tooling.md) records the
+[Implementation evidence](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) records the
 [#129](https://github.com/dragginzgame/ic-observability/issues/129) mapping,
 shared-helper, protected-receipt and qualification-lifecycle changes.
 

@@ -12,8 +12,8 @@ All seven Rust files, the application guide, original manifest, root README and
 license match released source. The packaged lock contains only Metrics 0.5.5;
 arithmetic is unchanged from 0.5.4.
 
-The release delivers [Shared Tooling 0.3.7 and owned assertion repairs](../tooling.md).
-Its actual private inspector lock selects [IC Host 0.12.7](../tooling.md),
+The release delivers [Shared Tooling 0.3.7 and owned assertion repairs](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md).
+Its actual private inspector lock selects [IC Host 0.12.7](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md),
 although finalized notes name the earlier prepared 0.12.6 selection. This record
 clarifies the released graph without rewriting the published ledger or relabelling
 earlier local qualification.

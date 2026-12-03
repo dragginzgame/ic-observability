@@ -11,7 +11,7 @@ Archive SHA-256 verifies as
 Embedded Git identity, seven Rust files, application guide, original manifest,
 root README and license match released source. The packaged lock contains only
 Metrics 0.3.6. Arithmetic source is unchanged from 0.3.5; the private graph
-selects [separately qualified Host 0.10.1](../tooling.md).
+selects [separately qualified Host 0.10.1](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md).
 
 [Exact CI](https://github.com/dragginzgame/ic-metrics/actions/runs/38033927297)
 initially passes Linux, Apple Silicon and both package-floor checks while Intel

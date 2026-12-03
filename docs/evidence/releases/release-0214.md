@@ -36,7 +36,7 @@ Receipts, downloaded archives, package payload comparisons and logs remain under
 
 The released 75-file Shared Tooling snapshot selects
 `b866d41041a1986eeec95bde9af4c6ba0853d2e3`; its preparation remains bound to
-[adoption-0214.md](../tooling.md). This completes the exact consumer native and
+[adoption-0214.md](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md). This completes the exact consumer native and
 downloaded-receipt obligation in [#33](https://github.com/dragginzgame/ic-metrics/issues/33).
 It does not rebind these results to the newer local 0.2.15 preparation, its private
 host inspector or subsequent Shared Tooling snapshot. Those batches retain

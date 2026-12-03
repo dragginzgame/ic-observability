@@ -19,7 +19,7 @@ commands and compiler identities remain consistent. This completes that
 documentation-only issue; it does not supply unrelated native acceptance.
 
 The snapshot remains Shared Tooling 0.6.3 with 97 verified selections. The
-committed private lock now selects [Host 0.14.1](../tooling.md),
+committed private lock now selects [Host 0.14.1](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md),
 separately from 0.6.5's Host 0.14.0 graph. The unchanged consumed source review
 does not relabel earlier gates; current native evidence qualifies this new graph.
 
@@ -72,7 +72,7 @@ outcomes. Logs execute committed-preparation restart, release metadata restorati
 native collector and actual inspector CLI admission/publication cases. This
 completes [#61](https://github.com/dragginzgame/ic-metrics/issues/61)'s original
 Shared 0.6 native criteria. Its later common Make-entrypoint follow-up remains a
-separate adoption at [the current owner](../tooling.md).
+separate adoption at [the current owner](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md).
 
 Fresh API metadata, ZIPs, inner archives, receipt files and verification summaries
 are retained under `target/evidence/release-066-native`. Earlier observations above

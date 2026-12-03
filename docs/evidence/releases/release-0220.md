@@ -30,9 +30,9 @@ These Linux receipts do not complete
 [#40](https://github.com/dragginzgame/ic-metrics/issues/40)'s supported-host
 acceptance. The released 89-file snapshot selects committed Shared Tooling
 `926a20606591214ab29faa236b0b584e4857439e`; its
-[preparation record](../tooling.md) retains the original local check identities.
+[preparation record](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) retains the original local check identities.
 The private inspector still selects Host 0.8.9 with its separate
-[focused qualification](../tooling.md). No newer committed Shared
+[focused qualification](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md). No newer committed Shared
 Tooling or Host source is available at inspection. Earlier release and downstream
 qualification retain their own source/graph scopes.
 

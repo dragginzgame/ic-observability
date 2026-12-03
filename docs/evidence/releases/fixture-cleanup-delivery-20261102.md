@@ -3,8 +3,8 @@
 > Historical release receipt. See [evidence retention](../README.md#retired-raw-evidence)
 > for current artifact availability; the original identities and observations below are not fresh qualification.
 
-The authorized deployment delivers the [fixture/export simplifications](../tooling.md)
-and [follow-up fixture cleanup](../tooling.md) as independent
+The authorized deployment delivers the [fixture/export simplifications](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md)
+and [follow-up fixture cleanup](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) as independent
 **Metrics 0.27.2** and **Logging 0.24.3** releases on GitHub and crates.io.
 Both uploaded once and passed independent official archive/source verification.
 

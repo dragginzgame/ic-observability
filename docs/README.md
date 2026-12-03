@@ -22,7 +22,6 @@ historical adapters. Both observability libraries are dependency-free in product
 - [Host guide](development/hosts.md): focused commands, prepared tools and evidence limits.
 - [Independent releases](releases/independent-releases.md): explicit group selection,
   publication and recovery.
-- [Delivery history](releases/delivery-history.md) records completed batches and qualification.
 - [Current handoff](status/current.md): local work and retained recovery state.
 - [Changelogs](../CHANGELOG.md): independent ledgers and coordinated history.
 - [Evidence index](evidence/README.md) and [release receipts](evidence/releases/README.md):
@@ -60,8 +59,6 @@ Versioned migration guides retain their original API and dependency scope:
 | Metrics 0.24–0.29 | [0.24](../releases/metrics/0.24.md), [0.25](../releases/metrics/0.25.md), [0.26](../releases/metrics/0.26.md), [0.27](../releases/metrics/0.27.md), [0.28](../releases/metrics/0.28.md), [0.29](../releases/metrics/0.29.md) |
 | Logging 0.24 | [0.24](../releases/logging/0.24.md) |
 
-Historical handoffs through [0.7.3](status/history-through-073.md) and
-[0.11.0](status/history-through-0110.md) retain their earlier observations.
 Audit reports cover [measurement needs](reports/audits/2026/10/09/measurement-needs/01/report.md),
 [architectural sediment](reports/audits/2026/10/18/architectural-sediment/01/report.md)
 and [tooling adoption](reports/audits/2026/11/05/shared-tooling-adoption/01/report.md).

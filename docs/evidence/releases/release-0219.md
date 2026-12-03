@@ -26,8 +26,8 @@ consumer qualification. Earlier release receipts retain their own identities.
 
 The released snapshot selects Shared Tooling
 `dc4fdf0f78928d75b69bbf43b37c690c53a04d1e`; the released private inspector selects
-Host 0.8.9. Their [tooling preparation](../tooling.md) and
-[Host qualification](../tooling.md) retain separate local Linux scope.
+Host 0.8.9. Their [tooling preparation](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) and
+[Host qualification](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) retain separate local Linux scope.
 Later snapshot adoption cannot relabel those checks or the released CI source.
 
 Publication inputs and verified Linux receipts remain under

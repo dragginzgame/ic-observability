@@ -19,7 +19,7 @@ catalog version, lock entry and owning changelog. Both ledgers are finalized.
 
 The [rule audit](../../reports/audits/2026/11/05/shared-tooling-adoption/01/report.md)
 retains the original review, focused checks and missing-document finding.
-The [remediation receipt](../tooling.md) owns the
+The [remediation receipt](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) owns the
 separately authorized Shared Tooling repair and fresh consumer qualification.
 Shared 0.30.0 is selected at `b37a882314d22bf7ab393b3fe561809377ffd22d`, with
 150 verified files. Its source ledger remains Unreleased; no Shared tag/release

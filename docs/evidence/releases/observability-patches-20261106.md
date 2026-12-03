@@ -42,7 +42,7 @@ Under `target/publication/`, dry runs are `check.selection.4acIl3/` and
 `verification.icTN8j/`. Never upload these versions again. Use
 `make verify-publication RELEASE_GROUP=metrics` or `logging` to reconcile read-only.
 
-The [tooling summary](../tooling.md) owns the Candid/CBOR and Cargo boundary
+The [tooling summary](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) owns the Candid/CBOR and Cargo boundary
 decisions, scoped refusal checks and independently generated consumer checks.
 The previous Make repair has a successful
 [hosted run](https://github.com/dragginzgame/ic-observability/actions/runs/42066741583)

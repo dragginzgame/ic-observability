@@ -12,8 +12,8 @@ Seven Rust files, the application guide, original manifest, root README and
 license match released source. The packaged lock contains only Metrics 0.4.0.
 Arithmetic source is unchanged from 0.3.7.
 
-The release delivers the [Shared 0.2.13 tooling adoption](../tooling.md) and
-separately [qualified private Host 0.11 graph](../tooling.md).
+The release delivers the [Shared 0.2.13 tooling adoption](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) and
+separately [qualified private Host 0.11 graph](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md).
 Operational LF/CR directory names are forbidden; retained artifacts are preserved.
 There is no arithmetic API, consumer state, attribution, endpoint or report change.
 

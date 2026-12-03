@@ -5,7 +5,7 @@ checkout to `origin/main`, with annotated tags, then published once per package
 to crates.io in Metrics-then-Logging order. The implementation is
 `45c1566a8b92782246390bc9c5c3a782a64ddacf`. It selects Shared Tooling 0.30.4 at
 `2aa41c7394300302fe802b69b31b855bdc89b671` (152 files; source ledger Unreleased).
-The [tooling summary](../tooling.md) and [retention index](../README.md) explain
+The [tooling summary](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) and [retention index](../README.md) explain
 the Candid guard and evidence compaction. No library implementation changed.
 
 | Package | Release commit | Annotated tag object |

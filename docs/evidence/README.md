@@ -8,7 +8,7 @@ removed by explicit workspace cleanup.
 
 | Topic | Current summary |
 | --- | --- |
-| Contributor tooling and this cleanup | [Tooling](tooling.md) |
+| Contributor tooling | [Native host setup and checks](../development/hosts.md) |
 | Recorder design and retired arithmetic APIs | [Metrics history](metrics-history.md) |
 | Historical structural/cost experiments | [Performance](performance.md) |
 | Governed persistence boundary | [Persistence history](persistence-history.md) |

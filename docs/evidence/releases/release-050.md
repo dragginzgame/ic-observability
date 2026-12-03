@@ -12,8 +12,8 @@ Seven Rust files, the application guide, original manifest, root README and
 license match released source. The packaged lock contains only Metrics 0.5.0.
 Arithmetic source is unchanged from 0.4.0.
 
-The release delivers the [complete Shared Tooling 0.3.0 adoption](../tooling.md)
-and separately [qualified private Host 0.12 graph](../tooling.md).
+The release delivers the [complete Shared Tooling 0.3.0 adoption](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md)
+and separately [qualified private Host 0.12 graph](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md).
 Remove the retired `--with-ripgrep` and `--with-cloc` installer flags; run
 `make install-tools`, then `make tools-check` for the ordered complete common set.
 Arithmetic APIs, attribution, consumer identity/state, endpoints and report

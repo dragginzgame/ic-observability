@@ -18,7 +18,7 @@ verification, not a complete native receipt review. The release selects private
 IC Host dependencies 0.8.5; a later local 0.8.8 lock update is separate.
 
 The [reporting preparation](../metrics-history.md),
-[Host 0.8.5 review](../tooling.md) and
+[Host 0.8.5 review](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) and
 [sibling measurement-needs audit](../../reports/audits/2026/10/09/measurement-needs/01/report.md)
 retain their original source/graph identities. Publication does not establish
 downstream adoption or IC cost qualification. Downloads and comparisons are

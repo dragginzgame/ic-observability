@@ -24,7 +24,7 @@ retained under `target/evidence/release-0213/`.
 
 The 72-file snapshot selects Shared Tooling 0.1.26
 `75a8a60f49cec11d3f6aecab5c977029c42cc549`. Distribution preparation remains
-bound to [adoption-0213.md](../tooling.md). The runner, collector and native
+bound to [adoption-0213.md](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md). The runner, collector and native
 workflow are byte-identical to the preceding release; these new receipts are
 bound to 0.2.13, not the cancelled 0.2.12 run. Consumer collector and distribution
 acceptance completes [#30](https://github.com/dragginzgame/ic-metrics/issues/30)

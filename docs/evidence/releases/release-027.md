@@ -31,7 +31,7 @@ matrix also passes in
 
 This completes owning native qualification for the recorded 0.2.6 arithmetic
 additions and 0.2.7 tooling correction, without rewriting their earlier failed
-or pending observations. [adoption-027.md](../tooling.md) preserves preparation
+or pending observations. [adoption-027.md](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) preserves preparation
 and rejection evidence; [release-026.md](release-026.md) preserves the earlier
 LOC fixture failure. The library still owns only arithmetic and has no IC reader,
 consumer attribution, persistence or endpoints.

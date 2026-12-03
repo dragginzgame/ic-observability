@@ -112,7 +112,6 @@ No IC Host package is required to compile or use the instrumentation library.
 | IC Timers | Scheduler/work roles, registration/epoch identity, completion/trap admission and empty/zero/overflow projections. | [0.9 qualification](https://github.com/dragginzgame/ic-timers/issues/51); [#59 — Adopt Metrics 0.10 summary projections](https://github.com/dragginzgame/ic-timers/issues/59) |
 | IC Backup | Nanosecond/byte separation, success/rejection samples, zero/repeated chunks, clamped durations, copied views, `Send + Sync` and empty create/open state. | [Earlier qualification](https://github.com/dragginzgame/ic-backup/issues/41); [#47 — Adopt Metrics 0.10 summary projections](https://github.com/dragginzgame/ic-backup/issues/47) |
 | Blob restoration test probe | Restoration-operation attribution, call-context identity, zero, bounded reports and reset behavior; not production storage instrumentation. | [#65](https://github.com/dragginzgame/ic-blob-storage/issues/65) |
-| Toko Miner game shard | Action-count cohort admission, separate attempt/instruction units, trap/outcome policy, bounded reports and window/reset identity. | [#48](https://github.com/dragginzgame/toko-miner/issues/48) |
 
 Review affected producers, DTOs, codecs, generated views and callers when shared
 contracts change. Consumers explicitly select registry dependencies, remove
@@ -123,8 +122,7 @@ remaining original Canic qualification stays with
 [#447](https://github.com/dragginzgame/canic/issues/447) and
 [#99](https://github.com/dragginzgame/canic/issues/99).
 [Metrics #10](https://github.com/dragginzgame/ic-observability/issues/10) retains the
-retired root coordination history, and [Toko #49](https://github.com/dragginzgame/toko-miner/issues/49)
-owns the database quality bridge/UI. The
+retired root coordination history. The
 [consumer summary](../evidence/consumer-history.md) retains the ownership conclusions;
 the detailed source-search diaries are retired.
 

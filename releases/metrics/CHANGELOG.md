@@ -7,6 +7,13 @@ Metrics and Logging each own their package version and release notes.
 
 ## [0.30.28]
 
+### 🛠️ Tooling
+
+- Adopt Toko Tooling 0.47.5 and its Markdown line-count reporting.
+- Keep IC Build 0.83.0 until the 0.87.8 release editor is qualified. Defer
+  cargo-sort 2.1.5 and cargo-sort-derives 0.15.0 to native formatting-tool
+  qualification.
+
 ### 📚 Documentation
 
 - Put current Metrics release and publication commands in the maintainer

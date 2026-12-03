@@ -12,9 +12,9 @@ All seven Rust files, the application guide, original manifest, root README and
 license match released source. The packaged lock contains only Metrics 0.5.6;
 arithmetic remains unchanged from 0.5.5.
 
-The release delivers [incomplete metadata cleanup refusal](../tooling.md),
+The release delivers [incomplete metadata cleanup refusal](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md),
 Shared Tooling 0.3.8 and the separately reviewed private
-[Host 0.12.8 graph](../tooling.md). Earlier preparation evidence keeps
+[Host 0.12.8 graph](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md). Earlier preparation evidence keeps
 its original package version, graph and commands.
 [Exact-source CI](https://github.com/dragginzgame/ic-metrics/actions/runs/38072716144)
 passes both package-floor checks; Linux is running and both macOS jobs are queued

@@ -8,28 +8,13 @@ No baseline exceptions apply.
 
 ## Ownership
 
-- This renamed workspace owns the independent `ic-metrics` and `ic-logging`
-  packages. They share the root catalog and lockfile, with no dependency on one
-  another. Each group owns literal package versions and its ledger under
-  releases/metrics or releases/logging. The root has shared metadata and changelog
-  navigation, with no aggregate version. Coordinated history is in releases/history.md.
-  Membership is explicit in ci/cargo-release-groups.json.
-  The root Cargo catalog and lock select tooling; use the installed common
-  setup/check interface. Custom deployment adapters must run
-  `toko-tooling-check` before effects. Tooling stays outside production graphs.
-  Use `make deps-list` for package versions and release-group membership.
-  Both product packages remain under `crates/` in the virtual root workspace,
-  which explicitly excludes `qualification`. No maintained qualification package
-  or workspace exists here. The [Wire history](docs/evidence/wire-history.md)
-  records the retired qualification. Tests and examples remain package-local.
-  The shared observability contract owns the application-tree instrumentation
-  boundary and Canic's reporting authority. The concrete public API and remaining
-  consumer repair map are recorded in [the API inventory](docs/architecture/metrics-api.md).
-  [Observability #130 — Restrict Metrics to instrumentation](https://github.com/dragginzgame/ic-observability/issues/130)
-  is closed for its producer scope; consumer acceptance stays with its owner.
-  Historical receipts retain their original scope.
-  Release, resume and publication require an explicit RELEASE_GROUP; no default
-  group or PACKAGE inference is permitted.
+- Metrics and Logging share a virtual root, catalog and lockfile. Each independent group owns
+  literal versions and a release ledger. Select `RELEASE_GROUP` explicitly for release,
+  resume and publication. Use `make deps-list` for membership. Keep both products under
+  `crates/`, tests and examples package-local, and `qualification` excluded.
+- Use common setup/check and run `toko-tooling-check` before custom deployment effects.
+  Keep tooling outside production graphs. The [API inventory](docs/architecture/metrics-api.md)
+  records Canic’s reporting boundary and consumer-owned acceptance.
 - Logging owns a dependency-free `no_std` + `alloc` heap engine with explicit
   input time, fixed text/count bounds, retention batches and cursor scans.
   It owns no global recorder, endpoint, authorization, clock or timer.
@@ -50,10 +35,7 @@ No baseline exceptions apply.
   recreate retired packages or add stable-memory dependencies here. Preserve
   Logging's passive checkpoints, sequence/time watermarks and canonical restoration.
   Hosts own durable identity, allocation, lifecycle and checkpoint cadence.
-- Wasm inspection tooling belongs to its supplying native-tool owner. The former
-  `ic-host-wasm-inspect` package is historical, not an assumed current executable.
-  Optional experiments select an available, qualified tool; Metrics owns no
-  inspector wrapper, pin or workspace dependency.
+- Use a qualified native supplier tool for optional Wasm inspection. Metrics owns no wrapper or pin.
 - Source-less lock packages must be workspace-owned; external path dependencies
   are not permitted. Metadata advances only the selected group; other groups
   retain their identities and ledgers. Publication selects that group's packages.
@@ -100,7 +82,7 @@ No baseline exceptions apply.
   link, consistency and diff checks.
 - Fix warnings in the selected Clippy gate before later validation.
 - When shared contracts change, review the IcyDB, Canic, `ic-timers`,
-  `ic-backup`, IC Blob Storage test-probe and Toko Miner callers under
+  `ic-backup` and IC Blob Storage test-probe callers under
   [the downstream contract checks](docs/architecture/extraction.md#downstream-contract-checks).
   Each consumer owns its qualification; review does not authorize sibling edits.
 

@@ -7,7 +7,7 @@ Delivered from `/home/adam/projects/ic-observability`, branch `main`, after the
 maintainer explicitly approved direct delivery to `origin/main`, both group tags
 and crates.io publication. No alternate delivery checkout was used.
 
-The [qualified adoption](../tooling.md) is committed as
+The [qualified adoption](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) is committed as
 `973ccdfe849fc499f17988b1e296584393d2897a`. It selects Shared Tooling 0.28.0
 revision `70939d3b6ca335cb718363b47f15cc616c3bed1c`, with 145 verified files.
 That supplier's reviewed ledger remains Unreleased; no supplier tag is claimed.

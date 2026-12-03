@@ -7,7 +7,7 @@ The maintainer's `v0.1.6` tag resolves to
 `6cf2c3851019b1e989e42c5f79a4845ae911dc7f`, matching canonical Cargo metadata
 and finalized changelog identity. This record distinguishes the published package,
 exact tagged hosted execution and later documentation work. The earlier
-[query](../performance.md) and [CI preparation](../tooling.md) evidence retain
+[query](../performance.md) and [CI preparation](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) evidence retain
 their own pre-release source, package and failed-attempt identities.
 
 ## Registry artifact

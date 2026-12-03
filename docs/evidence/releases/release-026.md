@@ -39,4 +39,4 @@ selection ([Shared Tooling #47](https://github.com/dragginzgame/shared-tooling/i
 [Shared Tooling #48](https://github.com/dragginzgame/shared-tooling/issues/48)
 owns the fixture-manifest correction. Publication and previous Linux focused
 checks do not close the owning native qualification issues. The subsequent
-[adoption record](../tooling.md) binds the prepared repair and distribution boundary.
+[adoption record](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) binds the prepared repair and distribution boundary.

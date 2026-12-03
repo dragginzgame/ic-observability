@@ -4,8 +4,8 @@
 > for current artifact availability; the original identities and observations below are not fresh qualification.
 
 The maintainer's patch deployment request delivers the
-[ten complexity reductions](../tooling.md) and reviewed
-[Shared Tooling adoption](../tooling.md) as independent
+[ten complexity reductions](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) and reviewed
+[Shared Tooling adoption](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) as independent
 **Metrics 0.26.1** and **Logging 0.24.1** releases. Each package was uploaded once
 and independently verified against its exact release source.
 

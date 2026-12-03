@@ -29,8 +29,8 @@ then passed. The archive payload has a flat evidence root, independently verifie
 The committed 70-file snapshot selects Shared Tooling 0.1.22
 `2687f26317952c43c685f7f799ed09288dc10a67` and verifies. This completes owning
 native qualification for [#27](https://github.com/dragginzgame/ic-metrics/issues/27).
-The original preparation remains in [adoption-0210.md](../tooling.md) and
-[adoption-0210-shared022.md](../tooling.md). Arithmetic is unchanged
+The original preparation remains in [adoption-0210.md](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) and
+[adoption-0210-shared022.md](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md). Arithmetic is unchanged
 from the earlier released graph. Consumer runtime/native qualification remains
 separate in [#10](https://github.com/dragginzgame/ic-metrics/issues/10).
 

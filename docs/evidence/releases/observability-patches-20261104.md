@@ -18,8 +18,8 @@ Tag objects are `2eb5d78b664e0e61cc8b2d9f351e62e85e1bf0b5` for Metrics and
 pushed its exact branch/tag and changed only the selected group's manifest,
 catalog requirement, lock entry and owning ledger, finalizing the UTC date.
 
-The [adoption receipt](../tooling.md) and
-[earlier cleanup receipt](../tooling.md) own the changes and
+The [adoption receipt](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) and
+[earlier cleanup receipt](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md) own the changes and
 focused evidence. Shared Tooling remains committed revision
 `628ccc75d813bfd9bae777bfbaef55838d25b1b2`, version 0.29.4, with 149 verified files;
 its Unreleased status is not reinterpreted as a tagged supplier release.

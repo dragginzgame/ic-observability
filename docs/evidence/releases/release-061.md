@@ -11,7 +11,7 @@ verifies as `756fd394c6bc660673660f9b0ac49aaad90725db3f8c9fce7492dd4727a5a917`.
 The complete arithmetic source tree, original manifest, README and license match
 the released checkout. Arithmetic is unchanged from 0.6.0.
 
-The release delivers [Shared Tooling 0.3.12 adoption](../tooling.md); the actual
+The release delivers [Shared Tooling 0.3.12 adoption](https://github.com/dragginzgame/ic-observability/blob/62b1afd9fe323438f1e75f98e60b1c649c34045f/docs/evidence/tooling.md); the actual
 private graph remains Host 0.13.0. Earlier local qualification keeps its original
 0.6.0 package metadata and is separate from released-source hosted acceptance.
 
