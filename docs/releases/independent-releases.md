@@ -1,5 +1,12 @@
 # Independent Metrics and Logging releases
 
+Deploy delivers the current prepared version to GitHub first, then publishes
+that same version of each selected crates.io-eligible package. Private packages
+finish at GitHub. Start the next version when the next batch of work begins. The
+numbered pending changelog entry selects the version before deployment; the
+release command must produce exactly that number. For a Git-delivered tag with
+publication outstanding, resume its publication at the existing version.
+
 Use this guide for maintainer Git delivery, crates.io publication and recovery.
 This repository uses `RELEASE_DELIVERY=direct`. Select `RELEASE_GROUP=metrics`
 for `ic-metrics` or `RELEASE_GROUP=logging` for `ic-logging`. Each group
@@ -15,20 +22,19 @@ execution, source observations and sealed evidence.
 
 | Guarantee | Owner and trigger |
 | --- | --- |
-| Compiler, snapshot, prepared tools, pins, formatting, source/package links and dependency/encoding boundaries | `source-check`, every CI/release |
-| Warning-free native and Wasm code, all features/targets | `clippy`, before product checks in every CI/release |
-| Arithmetic, bounds, overflow, restoration, retention, paging and sequence/time continuity | Package-local tests through `product-check`, every CI/release |
-| Native/Wasm documentation and dependency-free feature closures; fixed Metrics allocator-free link | `product-check`, selected package in releases, both packages in CI |
+| Compiler, snapshot, prepared tools, pins, formatting, source/package links and dependency/encoding boundaries | `source-check`, in full CI and releases |
+| Warning-free all-feature code, native all targets and Wasm libraries | `clippy`, before product checks in full CI and releases |
+| Arithmetic, bounds, overflow, restoration, retention, paging and sequence/time continuity | Package-local tests through `product-check`, in full CI and releases |
+| Native/Wasm documentation and dependency-free feature closures; fixed Metrics allocator-free link | `product-check`, selected package in releases, both packages in full CI |
 | Final-version archive compilation | `release-prepare-version`, after metadata preparation; CI checks both current-version archives once |
 | Explicit group, source/index custody, independent metadata, exact commits/tags, interrupted push | Shared capture/standard release with consumer metadata hooks, every release effect |
 | Registry identity, provenance and complete source readback; uncertain-upload reconciliation | Consumer publication adapter over Shared publication, every upload/readback |
 | Tooling wiring, evidence failures and recovery | Focused fixtures when wiring changes; explicit `make tooling-check` or manual CI tooling input |
 
 Ordinary development runs the affected named package tests. `make ci` runs the
-three stages with workspace scope, then `package-check`; it cannot inherit a
-narrow release scope. The hosted workflow retains Linux x86_64 and Apple Silicon,
-independent security scanning and bounded setup/failure diagnostics. Its optional
-manual tooling input runs tooling qualification once on Linux.
+three stages with workspace scope, then `package-check`. Hosted full product CI
+runs on Linux x86_64 and Apple Silicon. The [host guide](../development/hosts.md)
+describes the exact prose-only shortcut, security job and optional tooling checks.
 
 Single-group delivery runs admission, lint and product checks for that group,
 then prepares and compiles its final-version archive. A two-group batch repeats

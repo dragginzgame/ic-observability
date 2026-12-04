@@ -2,11 +2,11 @@
 
 This inventory implements the maintainer decision in
 [#130 — Restrict Metrics to instrumentation](https://github.com/dragginzgame/ic-observability/issues/130).
-The scope is the Canic application tree: Canic, IcyDB, Backup, Blob and participating
-libraries. General arithmetic, statistics, numeric validation and report decoding
-are outside Metrics. This is the breaking Metrics 0.29 source contract.
-The [delivery receipt](../evidence/releases/metrics-0290-delivery-20261103.md) records producer
-publication separately from pending downstream acceptance.
+The inventory describes the current Metrics API for the Canic application tree.
+General arithmetic, statistics, numeric validation and report decoding belong to
+their consumers. For the 0.29 transition, see the
+[migration guide](../../releases/metrics/0.29.md) and
+[delivery receipt](../evidence/releases/metrics-0290-delivery-20261103.md).
 
 ## Retained public API
 
@@ -90,7 +90,7 @@ values, widths, ordering, kind tags, record envelope or continuity policy.
 The Storage owner must qualify its real codec and retained fixtures after moving
 its calls; external client tests here do not establish that downstream acceptance.
 
-## Removed surface
+## Surface removed in 0.29
 
 | Former public surface, including all its members | Disposition |
 | --- | --- |
@@ -110,11 +110,11 @@ dependency to prove recorder trait refusal; all production feature/target graphs
 are dependency-free. `num-bigint` remains development-only for the independent
 histogram-restoration overflow oracle.
 
-## Consumer repairs and purpose classification
+## Historical consumer review — 2026-11-03
 
-Reviewed source on 2026-11-03, including active uncommitted checkouts. This maps
-work; no sibling source was edited or runtime qualification claimed. Track the
-complete cut in #130 rather than opening release-wait issues per consumer.
+The review covered source available on that date, including uncommitted
+checkouts. Check the [current downstream contracts](extraction.md#downstream-contract-checks)
+and the consumer's own source before acting on a row.
 
 | Owner / affected caller | Required repair and acceptance |
 | --- | --- |
@@ -128,7 +128,7 @@ complete cut in #130 rather than opening release-wait issues per consumer.
 | Blob contracts `standalone/measurement/mod.rs` | Own DTO decoding/validation without recorder Deserialize; preserve validated report schema and encoded bytes. Canic's adapter owns endpoint consolidation; deployed `blob_metrics` cannot silently disappear without an explicit hard cut |
 | Storage `ic-metrics-storage/src/metric/{mod,state}.rs` and `lib.rs` | Move `from_parts` to named `persistence::restore_*`, and scoped error/bounds imports; preserve its current durable codecs/bytes and corruption/continuity checks |
 | Timers operational snapshots | Legitimate recording remains; tests using `delta_since`, `mean` or intervals move their report assertions to admitted fields/quality. No scheduler behavior cut |
-| Backup | No Metrics catalog entry or Rust caller was found in the current Backup checkout. Earlier duration/byte summary/histogram receipts keep their original graph; any restored instrumentation must follow this purpose boundary |
+| Backup | The reviewed checkout had no Metrics catalog entry or Rust caller. Earlier duration and byte receipts keep their original graphs |
 | Auth/Jobs/Relay fixture-only recording | Legitimate Canic-tree instrumentation, not a production report-reader dependency. Do not delete solely because a fixture uses Metrics |
 | Toko Miner / Toko | Protected source was not inspected in this audit; earlier tracked consumers retain their owner and need explicit purpose review before adopting the cut |
 
@@ -140,7 +140,8 @@ External integration tests exercise all four persistence functions, continued
 recording, caps/actual overflow, typed corruption refusal and bounded omission/
 reset behavior. Existing restoration oracles and recording models remain.
 Native/Wasm graph checks exclude every external normal/build dependency.
-On Linux x86_64 with Rust 1.99.1, focused execution passed: all 50 Metrics library
+
+The 0.29 transition ran on Linux x86_64 with Rust 1.99.1. It passed 50 Metrics library
 tests (including restoration oracles and the recording model), three external
 persistence/recording tests, five positive doctests and 30 compile-fail doctests.
 Native all-target/all-feature and Wasm library Clippy passed with warnings denied.

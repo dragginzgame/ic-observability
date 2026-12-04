@@ -1,9 +1,9 @@
 # Toko Tooling snapshot v1
-# version	0.47.5
+# version	0.47.7
 # layout	vendor
 format	1
 source	https://crates.io/crates/toko-tooling
-revision	87229a77e2ccb49159f3cfc5adbaa2c2a01ad8a6473a34608a863771e56490d4
+revision	7c5c3b933f0dfd2991fccb69e2b792f8b5327cc36043deab48564eba64d0b8fb
 # entrypoint	vendor/toko-tooling/.githooks/pre-commit
 # entrypoint	vendor/toko-tooling/.github/actions/cache-tool-downloads/action.yml
 # entrypoint	vendor/toko-tooling/scripts/ci/prepare-common-tools.sh
@@ -66,7 +66,7 @@ file	6b93b0a15bed59a00eb3bdace46b76ee360c396872702bb4182ad12b9bb4a29c	-	vendor/t
 file	9af932476117c5e51a38e2ae07b1f0f83daca9d43a7b950f83d40796283f93e7	-	vendor/toko-tooling/scripts/ci/prepare-common-tools.sh
 file	0ae38d62c728fb06f1a2dd2325f99f2277bfdb0cd48ac6df49d4120c0bfe88bd	-	CONTRIBUTING.md
 file	63d84bafd72c8e09a4f63e53f3da8b90c59c240e95a7e6cf2804f65fa2fceab2	-	LICENSE.md
-file	10cb717025bb085be753cbb64a77cabaf30bc36e9f4bd0ff1164a481f9ade603	-	TOKO-TOOLING.md
+file	89d520a31971ba6023c181c04f271c45d7edc90cc31e27e446961e28d6f44800	-	TOKO-TOOLING.md
 file	d788c3d2615990dda192abf74f1f6b7e639fefcecaa728a1fc2491d310bb32c5	-	vendor/toko-tooling/ci/ic-tools.tsv
 file	7fcd9fe3dba8dac6c2826c9fe6de94744e801e4f10b68885f61f09e6c74df5b8	-	vendor/toko-tooling/ci/tool-versions.env
 file	07b59f8cc784c79c648d379561f2493e40bac5b7c2809e8eda960cba661fae7d	-	vendor/toko-tooling/make/cargo-dependencies.mk

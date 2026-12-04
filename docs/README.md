@@ -9,13 +9,9 @@ libraries; their application, storage and reporting adapters have separate owner
 | --- | --- |
 | Package selection and quick start | [Repository README](../README.md), [Metrics](../crates/ic-metrics/README.md), [Logging](../crates/ic-logging/README.md) |
 | Recording and consumer ownership | [Extraction contract](architecture/extraction.md) |
-| Complete current Metrics surface | [API inventory](architecture/metrics-api.md), [0.29 migration](../releases/metrics/0.29.md) |
+| Current Metrics surface and restoration | [API inventory](architecture/metrics-api.md) |
 | Heap logging, checkpoints and durable-adapter boundary | [Logging contract](architecture/logging.md) |
 | Component origins and external build inputs | [Source inventory](governance/source-origins.md) |
-
-Governed persistence belongs at the [IC Storage integration boundary](https://github.com/dragginzgame/ic-storage).
-The former `ic-metrics-storage` and `ic-logging-storage` package names refer to
-historical adapters. Both observability libraries are dependency-free in production.
 
 ## Development and delivery
 
@@ -29,24 +25,15 @@ historical adapters. Both observability libraries are dependency-free in product
 
 ## Shared tooling references
 
-The root [baseline](../TOKO-TOOLING.md) and
-[snapshot receipt](../.toko-tooling.snapshot) identify managed shared material.
-Executable payloads and operational catalogs live under `vendor/toko-tooling/`;
-consumer scripts, workflows and release policies remain outside it.
-Product-specific instructions remain in [AGENTS.md](../AGENTS.md) and the guides
-above.
+Start with [AGENTS.md](../AGENTS.md) and the installed [baseline](../TOKO-TOOLING.md).
+The [snapshot receipt](../.toko-tooling.snapshot) identifies managed files.
+Use these revision-pinned upstream references for shared tooling details.
 
-- [Adoption and installation](https://github.com/dragginzgame/toko-tooling/blob/8eb734758129eef2d2190c4fd22e00b52525f41a/docs/adoption/consuming-snapshots.md)
-- [Migration history](https://github.com/dragginzgame/toko-tooling/blob/8eb734758129eef2d2190c4fd22e00b52525f41a/docs/adoption/migrations.md)
-- [Local setup](https://github.com/dragginzgame/toko-tooling/blob/8eb734758129eef2d2190c4fd22e00b52525f41a/docs/adoption/local-setup.md) and [Make interface](https://github.com/dragginzgame/toko-tooling/blob/8eb734758129eef2d2190c4fd22e00b52525f41a/docs/adoption/make-interface.md)
+- [Snapshot installation and refresh](https://github.com/dragginzgame/toko-tooling/blob/52f51d71962b98f6fd2e4b01892288ad4a78159b/docs/adoption/consuming-snapshots.md)
+- [Local setup](https://github.com/dragginzgame/toko-tooling/blob/52f51d71962b98f6fd2e4b01892288ad4a78159b/docs/adoption/local-setup.md) and [Make interface](https://github.com/dragginzgame/toko-tooling/blob/52f51d71962b98f6fd2e4b01892288ad4a78159b/docs/adoption/make-interface.md)
 - [Tool inventory](https://github.com/dragginzgame/toko-tooling/blob/12459b6029115b830b8477879d3bea2f030b6e63/docs/tools/tool-inventory.md)
 - [Validation helpers](https://github.com/dragginzgame/toko-tooling/blob/12459b6029115b830b8477879d3bea2f030b6e63/docs/validation/verification-helpers.md)
-- [Shared release contract](https://github.com/dragginzgame/toko-tooling/blob/12459b6029115b830b8477879d3bea2f030b6e63/docs/releases/releases.md)
-
-Shared reference documentation stays upstream. This checkout
-installs the root baseline, canonical distribution files, executable entrypoints
-and their runtime inputs. Product guides remain local; the receipt identifies
-the managed files. The links above pin the reviewed upstream release commit.
+- [Shared release contract](https://github.com/dragginzgame/toko-tooling/blob/52f51d71962b98f6fd2e4b01892288ad4a78159b/docs/releases/releases.md)
 
 ## Earlier contracts
 

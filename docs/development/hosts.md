@@ -20,15 +20,14 @@ CI prepares pinned host parsers before reading Rust policy from TOML. The
 consumer [setup wrapper](../../scripts/ci/setup-evidence.pl) records the phase,
 command identity, original status and bounded sanitized output for native setup
 and scanner installation.
-Shared's `SetupDiagnostics.pm` now owns stream redaction and bounded excerpts;
+Shared's `SetupDiagnostics.pm` owns stream redaction and bounded excerpts;
 the wrapper retains artifact paths, command-status handling and the collector.
 Metadata records sanitized `retained_bytes` and `bounded`, rather than claiming
 raw output byte counts or completeness. Existing authorization/access-key and
 multiline environment secrets are supplied through private local secret aliases
 after the command is forked; those aliases never enter the child environment.
-The selected `prepare-common-tools.sh` helper retains
-Shared's installation, offline checking and PATH publication after success;
-its unused composite action and cache-key companion retired through the exporter.
+The selected `prepare-common-tools.sh` helper installs and checks the common
+tools, then publishes their PATH entries after success.
 The always-run [collector](../../scripts/ci/collect-native-evidence.sh) publishes
 only the explicitly selected hidden setup records when setup fails. Later native
 failures retain the existing complete recovery archive. Collection/upload failure
@@ -36,27 +35,25 @@ is reported separately and cannot make the original failed step successful.
 
 ## Prerequisites and focused checks
 
-Root [Cargo.toml](../../Cargo.toml) declares the exact `toko-tooling` pin once
-under `[workspace.dependencies]`.
-Both real members inherit it unconditionally as a dev-dependency and merge the
-name into cargo-machete ignored metadata, without a Rust import. Cargo.lock pins
-the registry version/checksum; no selection-only package or separate tooling
-lock is used. After intentionally changing the root pin, resolve Cargo.lock with
-Cargo and run `make toko-tooling-update` or `make toko-tooling-install`.
-Neither installer edits manifests or Cargo.lock. Installation runs `install-tools`
-and `tools-check`; local `toko-tooling-check` admits all member declarations,
-the exact root pin, Cargo.lock and installed snapshot. CI/release Make entrypoints and
-the custom candidate, metadata and publication scripts check tooling before effects.
-Local full-CI and release-plan callers scope `VALIDATION_REPOSITORY_ROOT` to the
-consumer checkout, because the installed runner now lives beneath the vendor tree.
+The root [Cargo.toml](../../Cargo.toml) pins Toko Tooling. Both packages inherit
+it as a development dependency, and [Cargo.lock](../../Cargo.lock) records its
+registry checksum. `make toko-tooling-check` checks those selections against
+the installed snapshot before CI and release effects.
 
+For a checkout with the snapshot already installed, update the exact root pin
+and run:
 
-Use `make deps-update` for explicit Cargo updates (`cargo update -v`), optionally
-with `DEPENDENCY_PACKAGE` and `DEPENDENCY_PRECISE` to select one dependency.
-After editing the root tooling pin, run `make deps-update DEPENDENCY_PACKAGE=toko-tooling`,
-`make toko-tooling-preview`, then `make toko-tooling-update`. This repository has only the root maintained
-workspace. The command preserves manifest requirements and is separate from
-supplier freshness review; it is not called by CI or release admission.
+```sh
+make deps-update DEPENDENCY_PACKAGE=toko-tooling
+make toko-tooling-preview
+make toko-tooling-update
+```
+
+Review the lockfile and preview before applying the update. The update installs
+the selected snapshot and prepares and checks the tools. Use the
+[upstream installation guide](https://github.com/dragginzgame/toko-tooling/blob/52f51d71962b98f6fd2e4b01892288ad4a78159b/docs/adoption/consuming-snapshots.md#initial-snapshot)
+for first-time wiring in a repository. Local CI and release callers set
+`VALIDATION_REPOSITORY_ROOT` to the consumer checkout.
 
 Cargo checks and fixtures preserve the caller's network settings and may
 retrieve missing locked dependencies. Select `CARGO_NET_OFFLINE=true`
@@ -72,64 +69,15 @@ before their first tool installation and save after setup, before product checks
 Cache service failures permit download fallback; downloaded bytes still require
 the selected checksum. The existing native prerequisite/compiler order is retained.
 
-The 0.42 vendor migration placed installed executables and catalogs in `vendor/toko-tooling/` through the exporter. Root `TOKO-TOOLING.md`,
-`LICENSE.md`, `CONTRIBUTING.md` and `.toko-tooling.snapshot` retain their roles.
-Local scripts, workflows, policies and `make/validation.mk` stay consumer-owned.
-The root Makefile and shared action calls select the vendor tree; active hooks
-use `core.hooksPath=vendor/toko-tooling/.githooks`. No old-path wrappers remain.
-Use the [0.42 migration](https://github.com/dragginzgame/toko-tooling/blob/8eb734758129eef2d2190c4fd22e00b52525f41a/docs/adoption/migrations.md#vendor-installation-in-0420)
-for a pre-vendor snapshot; later updates use the same public Make commands.
-The selected tool catalogs are unchanged; the compiler is now explicitly prepared at Rust 1.100.0.
-`make tools-check check-pins` admits prepared tools;
-offline admission does not mutate the tool store; explicit setup owns bounded maintenance. Earlier source-bound
-receipts retain their original snapshots. Explicit setup still uses
-`make install-tools`; changed build-helper policies require re-preparation.
-Linux fingerprints retain native tool/header/library providers while excluding
-unrelated applications. Selected executables, source archives and receipts remain;
-obsolete executable retirement follows the [shared guide](https://github.com/dragginzgame/toko-tooling/blob/0ac9269cfb3084826df233bfbb187aa57093b5c2/docs/tools/tool-store-maintenance.md).
-The selected 0.42.4 installer distinguishes an admitted executable from a later
-maintenance failure. Preserve its reported generation/evidence and retry the same
-setup command to re-admit the selection and retry cleanup without rebuilding.
-Changed-tree refusals remain blocking; investigate the named path and metadata.
+Managed tooling lives under `vendor/toko-tooling/`, with
+`core.hooksPath=vendor/toko-tooling/.githooks`. Use the installer for snapshot
+updates and `make tools-check check-pins` for admission. Tool-store maintenance
+and retention follow the [shared guide](https://github.com/dragginzgame/toko-tooling/blob/0ac9269cfb3084826df233bfbb187aa57093b5c2/docs/tools/tool-store-maintenance.md).
 
-
-Use the `toko-cloc` PATH launcher from a checkout, installed once through the
-[reviewed LOC setup](https://github.com/dragginzgame/toko-tooling/blob/69ea17e551f33254d87de9824c30f2e74536eb10/docs/fleet/fleet-tools.md#cargo-workspace-loc-report).
-It selects this checkout's vendor reporter and prepared tools. Plain `toko-cloc`
-is equivalent to `toko-cloc -d 0`: both show repository totals without expanding
-crate or module rows. `toko-cloc -d 1` adds crates and `toko-cloc -d 2` adds
-top-level source modules. Explicit workspace reports follow the same depths.
-`toko-cloc -d 1 ic-metrics::recording` drills into one source branch;
-the depth is relative to the selected crate or module.
-Terminal reports colour workspace, crate and module names; redirected or
-`NO_COLOR=1` reports stay plain. Text labels are capped at 44 characters and
-shrink to fit the terminal, with middle truncation and a 120-column fallback
-for redirected output. `toko-cloc --wide -d 1` keeps full names;
-numeric columns and JSON labels are unchanged. Sibling scans use one updating
-progress line.
-`toko-cloc --json`
-emits schema 2 with application/library, test, example, benchmark, tooling and
-unclassified counts. Singular Rust test paths are not retained. The allocation-free
-link fixture lives at `tests/allocation-free/link.rs` with an explicit test role,
-while its Cargo example and Wasm artifact keep their historical names. The
-byte-budgeted export demonstration keeps its ordinary example and test modules.
-Fixture-only retained consumers declare their role and inherit the compiler floor.
-Shared reference guides stay upstream at reviewed commit-pinned URLs; the local
-snapshot retains the baseline, executables and runtime inputs. Product docs
-remain local and are covered by the repository documentation gate.
-The text report labels unclassified source `???`; JSON retains `unclassified`.
-Formatter/LOC scratch defaults to the selected consumer's target directory.
-Explicit `TMPDIR` routes remain supported; the formatter log wrapper additionally
-honors `RUNNER_TEMP` first and preserves failed logs and original statuses.
-The shared release runner now admits bounded Git-side recovery state before and
-around adapter steps. The [retention contract](https://github.com/dragginzgame/toko-tooling/blob/12459b6029115b830b8477879d3bea2f030b6e63/docs/releases/releases.md#artifact-retention-and-exact-push-scope)
-owns limits and refusal behavior; admission preserves all inputs and authorizes
-no cleanup. Existing source-bound release receipts retain their original snapshots.
-Explicit Cargo setup waits up to 60 seconds per occupied admitted slot, while
-offline checks remain immediate. The shared
-[setup guide](https://github.com/dragginzgame/toko-tooling/blob/12459b6029115b830b8477879d3bea2f030b6e63/docs/tools/tool-inventory.md#standard-cargo-tool-build-environment) owns the
-wait-budget override and lock admission. The release editor retains its existing
-`cli` feature without adding a library dependency.
+Use the [toko-cloc launcher](https://github.com/dragginzgame/toko-tooling/blob/52f51d71962b98f6fd2e4b01892288ad4a78159b/docs/fleet/fleet-tools.md#cargo-workspace-loc-report)
+from this checkout. `toko-cloc -d 1` shows package rows,
+`toko-cloc -d 1 ic-metrics::recording` selects one module, and
+`toko-cloc --docs .` ranks tracked Markdown by nonblank lines.
 
 Rust 1.100.0 is both the supported minimum and exact development/release compiler,
 as selected in [#134 — Adopt Rust 1.100.0 and the common lint policy](https://github.com/dragginzgame/ic-observability/issues/134).
@@ -150,28 +98,11 @@ channels and conflicting `MSRV` overrides. Checks disable Rustup auto-install.
 Setup remains explicit and preserves the default toolchain. Help and unrelated
 Make targets do not parse Cargo to choose a compiler.
 
-`make ci` uses `compiler-check` for admission and provides the compilation proof
-once on that compiler. See the coverage map below. Both Metrics and Logging
-require Rust 1.100.0 on native and Wasm. The adopted
-Toko Tooling baseline now owns this same compiler policy;
-no local exception or temporary policy-reference override is needed.
-
-Both product members and generated retained consumers inherit root lint policy.
-The root keeps safe-only `unsafe_code = "forbid"`, strict warning-denied Clippy
-and Rustdoc gates, and reviewed pedantic checks without blanket nursery selection.
-`make deps-list` reads Cargo metadata for the root workspace's package versions
-and release groups. An additional workspace requires `DEPENDENCY_MANIFEST`.
-This repository maintains only the root workspace.
-The root retains only dependencies inherited by real members; display-only
-product aliases and their unused-dependency lint allowance are removed.
-The 0.41.0 Cargo/Rustdoc minimum is inherited by both packages. `make clippy`
-uses `CARGO_BUILD_WARNINGS=deny` without changing compilation flags solely for
-warning policy; fresh and reused native/Wasm warning refusal is qualified under
-`target/evidence/toko-tooling-0410/`. Rustdoc retains `RUSTDOCFLAGS="-D warnings"`.
-No plain-JSON warning collector is weakened. See the released
-[Cargo 1.100 adoption choices](https://github.com/dragginzgame/toko-tooling/blob/b4e6308894c495169278b34ea7803973c125adb6/docs/tools/rust-toolchains.md#rust-1100-adoption-choices). Cargo dependency lints do not cover
-dev-dependencies, so existing feature, graph and public-consumer checks remain.
-The historical minimum-compiler evidence below retains its original identity.
+Both products and the generated retained clients inherit the root lint policy.
+`make clippy` uses `CARGO_BUILD_WARNINGS=deny` for native and Wasm checks.
+Rustdoc uses `RUSTDOCFLAGS="-D warnings"`. `make deps-list` reads package
+versions and release groups from the root workspace, the only maintained
+workspace here.
 
 Use Git, GNU Make, Bash 3.2 or newer and standard Unix utilities. The
 [local setup guide](https://github.com/dragginzgame/toko-tooling/blob/12459b6029115b830b8477879d3bea2f030b6e63/docs/adoption/local-setup.md#bootstrap-prerequisites) owns system bootstrap,
@@ -273,7 +204,7 @@ Fixed short histories and generated snapshot corruption cases remain in normal
 Logging tests. The extended test is deterministic and reports its seed/text for
 replay; it adds no dependency or performance measurement.
 
-The exact prose allowlist in ci/docs-only-paths.txt enables Shared's conservative
+The [exact prose allowlist](../../ci/docs-only-paths.txt) enables Shared's conservative
 classifier. Eligible prose runs real Linux docs/snapshot checks and records
 skipped native scope. Unknown, mixed, policy/workflow and
 missing-history inputs run full qualification.
@@ -299,26 +230,10 @@ not an IC cost measurement. Each native job selects
 checks. A failed link never captures an earlier target artifact. Standalone checks
 select no additional copy; all builds use this repository's `target/`.
 
-The former minimum/development duplication is consolidated as follows:
-
-| Previous minimum-compiler proof | Retained Rust 1.99.1 proof |
-| --- | --- |
-| Minimal Metrics library | `metrics-profiles-check` admits the dependency-free no-default-features profile; allocator-free Wasm links separately |
-| Workspace native all-targets/all-features | Native `clippy` checks all targets and `test` executes library, integration and example tests |
-| Wasm workspace libraries | Wasm all-features library Clippy in each native job |
-| Public doctests | Workspace all-features `test` executes both packages' doctests |
-| Package archives | `package-check` prepares and verifies both package archives |
-
-The native matrix still covers Linux x86_64 and macOS arm64.
-Service owners retain browser/schema qualification. No required-check dependency in this
-repository selects the retired compiler-only job. Optional installed-runtime evidence
-retains its own tooling and scope. Historical evidence keeps its original compiler.
-Experimental evidence follows the [compact topic index](../evidence/README.md).
-Historical raw bundles/checksums and obsolete source/report snapshots were retired
-under the authorized cleanup, so the input-free `evidence-check` Make/CI stage is
-retired too. Release receipts retain source and observed-outcome identities under
-their separate contract. No checksum of missing raw bytes is treated as proof of
-current availability; maintained product checks and tool-download integrity remain.
+Use the [release stage map](../releases/independent-releases.md#release-stage-ownership-and-triggers)
+for current compiler, product, and archive coverage. Earlier compiler proof
+and retired raw evidence keep their original scope in the
+[evidence index](../evidence/README.md).
 
 `make candid-boundary-check` runs Shared's read-only Candid and CBOR lexical check
 over the real crate and retained-consumer sources, with an empty allowance policy. It is included
@@ -396,13 +311,10 @@ The shared locked release-preflight helper owns fetch/tool sequencing and pin
 rechecks; Metrics admits source/recovery first and selects preparation authority,
 tool targets and pin files. Checks preserve Cargo network settings and never install tools.
 
-`ci/release-tools.env` selects published IC Build 0.83.0's
-`ic-build-release-metadata` executable with its required `cli` feature and a
-1 MiB allowance for each input document. This selects the current Host artifact,
-filesystem and process implementations through Build's tool graph, without
-adding library dependencies. Current manifests, lock and context are below
-64 KiB. The shared managed installer owns its package/compiler identity and executable admission;
-Metrics' small `release-editor.sh` adapter supplies only that selection.
+`ci/release-tools.env` pins the IC Build version and input bounds for
+`ic-build-release-metadata`. The `release-editor.sh` adapter selects the
+required `cli` feature. The shared managed installer admits the executable
+and its package/compiler identity.
 `make install-tools` runs `install-release-editor` after common setup, and
 `make tools-check` runs `release-editor-check`. Standalone targets are available
 after host parsers are prepared. Fresh captured candidate setup prepares/checks
@@ -433,48 +345,14 @@ selection includes both contracts in `make fmt`, `make fmt-check` and the hook.
 
 ## Full release validation
 
-Focused checks for changed behavior and directly affected callers are sufficient
-for ordinary handoff under [the validation policy](../../TOKO-TOOLING.md#validation-and-evidence).
-Run full local suites only for an explicitly authorized release or an explicit
-request for those checks. The full `make ci` gate includes `compiler-check`
-for compiler admission. Reuse passing evidence only for
-unchanged inputs. Full CI runs the product policy once per host and checks both
-archives. Releases use explicit selected-package scope, regardless of which
-source paths changed. Tooling regression fixtures run when wiring changes,
-through focused commands or `make tooling-check`; they are not release gates.
-See the [guarantee map](../releases/independent-releases.md#release-stage-ownership-and-triggers). Full CI
-admits tools, pins and formatting before the native/Wasm Clippy gate. Clippy
-denies warnings and runs before test suites, documentation builds and dependency
-qualification fixtures. The complete gate checks both workspace libraries' builds,
-docs and tests. The retired TypeScript job has no enforced required-check
-reference on main. Strict native all-target and Wasm library Clippy supply
-CI type checking; `make check` and `make check-wasm` remain focused entrypoints.
-The workspace currently contains two libraries. If other Wasm targets
-are added, extend the Clippy target selection to preserve their CI coverage.
-Inspection and documentation-only work use narrower
-checks. [AGENTS.md](../../AGENTS.md) retains product constraints and separate release
-and publication authority.
+Use focused checks for ordinary changes. `make ci` runs the workspace-wide
+local product gate. Hosted CI can use its exact prose allowlist. For release
+scope, stage order, commands and recovery, see the
+[independent release guide](../releases/independent-releases.md).
 
-Release and publication use separate commands under
-[the release contract](https://github.com/dragginzgame/toko-tooling/blob/12459b6029115b830b8477879d3bea2f030b6e63/docs/releases/releases.md). A scoped ship/deploy request can authorize
-both through [delegated delivery](https://github.com/dragginzgame/toko-tooling/blob/12459b6029115b830b8477879d3bea2f030b6e63/rules/contributions.md#delegated-delivery).
-Normal release commands start fresh from
-clean committed metadata without scanning or replaying historical plans.
-Group increments automatically capture committed source into the managed delivery
-checkout. The consumer candidate setup and actual group hooks are qualified for
-the captured catalogs and default context; publication remains explicit. The
-normal checkout retains later source/lock edits until explicit reconciliation.
-Complete selected gates and the existing proof contract remain.
-Select `RELEASE_GROUP=metrics` or `RELEASE_GROUP=logging` explicitly; see
-[independent releases](../releases/independent-releases.md) for the version/ledger map.
-Use `make release-batch-resume RELEASE_GROUP=logging BATCH=batch-XXXXXXXX` for
-batch recovery. Earlier standalone attempts retain their recorded adapter and
-exact-version recovery contract.
-Standard release preflight first runs `setup-smoke-check`. Release validation
-selects the qualified [group plan](../releases/independent-releases.md), including
-for shared inputs. Package Cargo recipes use the admitted scope. Plain `make ci`
-forces workspace scope even through recursive Make overrides. Neither group
-requires Node/npm tooling.
+Standard release preflight runs `setup-smoke-check` before admitting the
+prepared tools. Neither release group requires Node/npm tooling.
+
 The Make smoke parses the actual consumer and tests exported publication-mode
 overrides, automatic single-group capture and runner arguments, explicit-empty
 roster refusal, and missing or unknown group refusal. Toko Tooling owns rejection
@@ -516,15 +394,6 @@ be shipped; deliberate future Cargo exclusions must update that policy explicitl
 `bash scripts/release/test-publication-policy.sh` checks archive-content refusals
 directly against retrieved source, plus a complete tampered readback with matching
 checksum/provenance. Its registry responses and remote repository are local fixtures.
-
-Both commands require an explicit group; missing, empty and unknown selections
-refuse before setup, validation or mutation. A `PACKAGE` override must belong to
-that group and never selects it implicitly. Group release tags advance only
-the selected version, without uploading either package. The focused publication
-Make fixture checks explicitly selected Metrics and Logging rosters and
-both exact lint-failure boundaries before delegation. Toko Tooling owns generic
-selection, metadata, upload-status and retained-attempt fixtures. Local effects
-are substituted and do not publish packages.
 
 ## Native evidence
 
@@ -571,7 +440,7 @@ actual callers; it does not replay those generic matrices in its own gates.
 | `make hook-check` | Standalone hook adoption; the actual baseline formatter failure must retain and replay its diagnostic log. |
 | `make ci-evidence-check` | Source selection/hash inputs, actual workflow setup bodies, collector wiring and direct collector/recovery-packager execution with substituted external effects. |
 
-The nested retention coordinator is retired. Direct consumer fixtures use Shared
+Direct consumer fixtures use Shared
 lifecycle helpers, retain failures under `target/qualification` (or explicit
 `TMPDIR`), and remove successful scratch inputs. Generic EXIT/lifecycle regression
 matrices remain upstream. Full tooling qualification is explicit; normal product
@@ -657,8 +526,7 @@ They are not current platform readers, validation commands or acceptance of a
 later dependency graph. Actual IC execution and callback attribution belong to
 the owning consumers under [the extraction contract](../architecture/extraction.md#downstream-contract-checks).
 
-`make package-check` builds and verifies both workspace package archives with locked dependencies.
-IC Storage owns stable-adapter compilation, tests and archive qualification.
-It allows pending source changes for review, never uploads, and runs after
-Clippy in CI and again after release metadata preparation before staging.
-Cargo may retrieve missing locked sources; it does not upgrade their versions.
+`make package-check` builds both workspace archives for local review. It accepts
+pending source changes and uses locked dependencies. After release metadata
+preparation, the release hook runs the same check for the selected package.
+IC Storage owns stable-adapter archive qualification.

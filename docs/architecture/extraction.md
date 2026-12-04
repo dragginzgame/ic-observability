@@ -74,19 +74,13 @@ not a reason to retain general integer reporting helpers today.
 
 ## Platform and persistence boundaries
 
-Consumers select and read their own platform counters. IcyDB's overlapping
-spans use call-context counter 1. Canic's current synchronous endpoint recorder
-uses IC Platform Runtime's message counter 0 to bracket the handler after
-admission and decoding and before reply encoding. IC Timers 0.46.13 records
-lifecycle event counts. Keep these cohorts and units separate.
-
-Canic owns its per-canister heap store. It keeps endpoint instruction summaries
-and Timers' counters under distinct typed sources. Initialization supplies
-Timers with the same storage handle the report adapter later reads. Endpoint
-recording updates its own source when the handler returns. Both report paths
-look up existing storage and project snapshots. Metrics supplies the recorder
-values; the host owns registration, availability, access control and upgrade
-reset behavior.
+Consumers choose platform counters and keep overlapping call-context spans,
+handler instruction measurements and lifecycle event counts in distinct cohorts
+and units. Canic owns per-canister recorder storage and report projection.
+Hosts own registration, availability, access control and upgrade reset behavior.
+Confirm exact readers and wiring in the owner before changing an integration.
+The [2026-11-20 integration record](https://github.com/dragginzgame/ic-observability/blob/805d77fa309506764f56d22a4a7c9027e217bf55/docs/architecture/extraction.md#platform-and-persistence-boundaries)
+preserves the earlier implementation details.
 
 Governed persistence belongs at the Storage integration boundary, including
 the codec, retained bytes and checkpoint validation. Hosts retain allocation,

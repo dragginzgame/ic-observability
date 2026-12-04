@@ -97,7 +97,7 @@ Rust 1.100.0 is the floor and pinned compiler on native and Wasm. Focused checks
 
 ```sh
 make fmt
-cargo clippy -p ic-metrics --all-targets --all-features --locked -- -D warnings
+CARGO_BUILD_WARNINGS=deny cargo clippy -p ic-metrics --all-targets --all-features --locked
 cargo test -p ic-metrics --all-features --locked
 make metrics-profiles-check allocation-free-check
 ```

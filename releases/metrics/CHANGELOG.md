@@ -5,6 +5,20 @@ Shared Metrics/Logging release history through 0.23.0 remains once in the
 [shared historical ledger](../history.md#0230---2026-10-31).
 Metrics and Logging each own their package version and release notes.
 
+## [0.30.29]
+
+### 📚 Documentation
+
+- Separate current Metrics API and compiler guidance from historical adoption
+  evidence, and consolidate contributor validation and release instructions.
+- Adopt Toko Tooling 0.47.7 and point maintainers to its snapshot adoption guide.
+
+### 🛠️ Tooling
+
+- Require the prepared Metrics changelog version at release preflight.
+- Keep IC Build 0.83.0 pending release-editor qualification for 0.87.8. Defer
+  cargo-sort 2.1.5 and cargo-sort-derives 0.16.0 to formatting-tool qualification.
+
 ## [0.30.28] - 2026-12-03
 
 ### 🛠️ Tooling

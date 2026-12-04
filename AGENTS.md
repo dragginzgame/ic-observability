@@ -18,9 +18,8 @@ No baseline exceptions apply.
 - Logging owns a dependency-free `no_std` + `alloc` heap engine with explicit
   input time, fixed text/count bounds, retention batches and cursor scans.
   It owns no global recorder, endpoint, authorization, clock or timer.
-  Canic adoption and governed stable-adapter qualification remain separate work;
-  see [the logging boundary](docs/architecture/logging.md). Publication is selected per package.
-
+  Canic adoption and governed stable-adapter qualification remain separate work.
+  See [the logging boundary](docs/architecture/logging.md).
 - Metrics owns application observation recording and optional bounded heap retention.
   Keep fixed recorders allocation-free and the library `no_std`, with no production
   dependencies. Consumers own platform reads, units and attribution.
@@ -61,25 +60,18 @@ No baseline exceptions apply.
 
 ## Work and validation
 
-- This consumer supports `RELEASE_DELIVERY=direct` only. PR release delivery
-  needs separately adopted merged-checkout adapters and qualification. Group increments use
-  Shared's automatic frozen capture with the locally qualified candidate setup
-  and hooks; publication remains explicit. See [independent releases](docs/releases/independent-releases.md)
-  for deferred-work custody and batch recovery.
+- This consumer supports `RELEASE_DELIVERY=direct` only. Follow the
+  [release guide](docs/releases/independent-releases.md) for frozen capture,
+  publication selection, deferred-work custody and batch recovery.
 - Use Rust edition 2024 and this repository's `target/`. No string matching on
   errors or production panics.
 - After Rust edits, run `make fmt`, then selected package checks or named tests.
-  Focused commands and host qualification are in [docs/development/hosts.md](docs/development/hosts.md).
-  Run full local `make ci` for explicitly requested aggregate checks. Use
-  `make compiler-check` to admit the pinned compiler.
-  Releases run fresh admission, strict lint and selected-package
-  product checks under the [delivery plan](docs/releases/independent-releases.md).
-  CI covers both products; changed pipeline wiring uses focused qualification
-  or `make tooling-check`, never a nested regression matrix inside deployment. Hosted CI covers both packages asynchronously; these
-  local gate names do not require a completed GitHub Actions run.
-  Follow [the validation policy](TOKO-TOOLING.md#validation-and-evidence)
-  for batched focused checks and evidence reuse. Documentation-only work needs
-  link, consistency and diff checks.
+  Use `make compiler-check` for compiler admission and full local `make ci` for
+  explicitly requested aggregate checks. Hosted CI runs asynchronously.
+- Use the [host guide](docs/development/hosts.md) to select focused checks.
+  Qualify changed pipeline wiring with focused fixtures or `make tooling-check`
+  outside deployment. For documentation-only work, check links, consistency
+  and the diff. Follow the [baseline validation policy](TOKO-TOOLING.md#validation-and-evidence).
 - Fix warnings in the selected Clippy gate before later validation.
 - When shared contracts change, review the IcyDB, Canic, `ic-timers`,
   `ic-backup` and IC Blob Storage test-probe callers under
@@ -92,10 +84,9 @@ No baseline exceptions apply.
   No Metrics tool-catalog exception applies. Local commands and native qualification
   belong in [host guidance](docs/development/hosts.md); follow the installed
   baseline's revision-bound setup references rather than a parallel policy.
-- Metrics selects the released IC Build metadata editor in `ci/release-tools.env`.
-  Explicit setup installs it through the shared managed installer; checks and
-  metadata preparation only admit an already prepared selection. It is tooling,
-  never a dependency of the instrumentation library.
+- The [release editor catalog](ci/release-tools.env) selects IC Build for both
+  groups. Explicit setup installs it. Checks and metadata preparation admit the
+  prepared editor.
 - `make check-pins` requires prepared Git, jq and Mike Farah yq. Checks never
   install tools or unlock dependency graphs. Select product CLI adapters through
   the shared managed installer; local selectors implement the approved compiler policy.

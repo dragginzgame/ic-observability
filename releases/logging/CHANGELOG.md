@@ -6,6 +6,20 @@ Shared Metrics/Logging release history through 0.23.0 remains once in the
 Logging's independent release series begins at 0.23.1. Future Logging notes
 belong here.
 
+## [0.26.6]
+
+### 📚 Documentation
+
+- Use the Logging 0.26 dependency line in the quick start so the retained-byte
+  example is available. Consolidate contributor validation and release guidance.
+- Adopt Toko Tooling 0.47.7 and point maintainers to its snapshot adoption guide.
+
+### 🛠️ Tooling
+
+- Require the prepared Logging changelog version at release preflight.
+- Keep IC Build 0.83.0 pending release-editor qualification for 0.87.8. Defer
+  cargo-sort 2.1.5 and cargo-sort-derives 0.16.0 to formatting-tool qualification.
+
 ## [0.26.5] - 2026-12-03
 
 ### 🛠️ Tooling

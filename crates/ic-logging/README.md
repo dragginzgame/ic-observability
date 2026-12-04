@@ -7,7 +7,7 @@ The library is `no_std` with `alloc`; it has no dependency on Metrics or any oth
 
 ```toml
 [dependencies]
-ic-logging = "0.24.13"
+ic-logging = "0.26"
 ```
 
 Logging has its own version and [changelog](https://github.com/dragginzgame/ic-observability/blob/main/releases/logging/CHANGELOG.md). Maintainers select

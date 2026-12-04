@@ -1,13 +1,16 @@
 # Current handoff
 
-## State and next action
+## Current state
 
-The [installed snapshot](../../.toko-tooling.snapshot) records the current
-Toko Tooling version and revision. The [CI workflow](../../.github/workflows/ci.yml)
-defines the Linux x86_64 and Apple Silicon matrix. Native diagnostics use
-canonical `.setup/` logs for both early and late failures.
+Read the [installed snapshot](../../.toko-tooling.snapshot) for the tooling
+selection and the [compiler policy](../../rust-toolchain.toml) for the pinned
+compiler and targets. The [CI workflow](../../.github/workflows/ci.yml) owns the
+native host matrix.
 
-The [release receipt chain](../evidence/releases/README.md) records delivery evidence.
+On 2026-12-03, batch `batch-JhNYc6aF` published Metrics 0.30.28 and Logging
+0.26.5 with registry archive and tagged-source verification. Use the
+[group ledgers](../../CHANGELOG.md) for package versions and the
+[receipt index](../evidence/releases/README.md) for historical delivery evidence.
 
 ## Ownership and qualification limits
 
@@ -17,13 +20,10 @@ The [API inventory](../architecture/metrics-api.md),
 Production graphs are dependency-free. Consumer acceptance belongs to each
 consumer. Review the current Storage contract before planning a governed adapter.
 
-Rust **1.100.0** and the qualified tools remain selected. IC Build 0.83.0 and
-cargo-sort-derives 0.14.1 remain the qualified selections.
-The [0.45.13 review](../reports/audits/2026/11/19/hygiene-adoption/01/report.md)
-records the optional supplier refresh disposition. Fresh admission, strict lint
-and selected-package product checks
-belong to the [release plan](../releases/independent-releases.md#release-stage-ownership-and-triggers).
-Tooling qualification is separate. Stage and version-proof reuse remain disabled.
+The [release editor catalog](../../ci/release-tools.env) and
+[common tool catalog](../../vendor/toko-tooling/ci/tool-versions.env) own tool
+pins. Use the [release plan](../releases/independent-releases.md#release-stage-ownership-and-triggers)
+for required checks and the [host guide](../development/hosts.md) for focused work.
 
 ## Deferred work and recovery custody
 
@@ -38,7 +38,7 @@ batches, including `batch-ex9xCVty`, `batch-wmST1LGL`, `batch-9uizEjhh` and
 Preserve stash `dca635bcc63ff73ec8553fdc43fcdfc442a0ad4f` and ref
 `preserved/ci-prerequisites-toko04411-20261117`. Preserve the syn 3.0.10 stash
 `0a33a698131d86db2e68898949aff87045a38a97` and ref
-`preserved/syn-3.0.10-toko0442-20261115`. The current lock selects syn 3.0.10.
+`preserved/syn-3.0.10-toko0442-20261115`.
 Never replay a whole prior lock across version changes.
 
 Preserve completed candidates under `target/release-frozen/`, their durable

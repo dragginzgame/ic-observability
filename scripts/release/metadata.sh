@@ -78,6 +78,13 @@ prepared() {
 }
 case "$operation" in
     preflight)
+        awk -v version="${RELEASE_VERSION:?}" '/^## / {
+            found = ($0 == "## [" version "]" || $0 == "## [" version "] - Unreleased")
+            exit
+        } END { exit !found }' "$changelog" || {
+            echo "Expected a prepared changelog entry for $RELEASE_VERSION in the selected ledger." >&2
+            exit 1
+        }
         [[ "$(printf '%s' "$plan" | jq -er .previous)" == "${RELEASE_PREVIOUS:?}" ]]
         bash "$root/vendor/toko-tooling/scripts/ci/check-release-changelog.sh" "$RELEASE_VERSION" "$RELEASE_PREVIOUS" "${RELEASE_DATE:?}" "$changelog"
         "${RELEASE_MAKE:-make}" --no-print-directory setup-smoke-check
