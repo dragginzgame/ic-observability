@@ -5,11 +5,5 @@ docs/development/hosts.md
 docs/releases/independent-releases.md
 docs/architecture/extraction.md
 docs/architecture/logging.md
-docs/migrations/0.18.md
-docs/migrations/0.19.md
-docs/migrations/0.20.md
-docs/migrations/0.22.md
-docs/migrations/0.23.md
 releases/metrics/CHANGELOG.md
-releases/metrics/0.24.md
 releases/logging/CHANGELOG.md

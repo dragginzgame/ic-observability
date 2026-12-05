@@ -7,10 +7,9 @@ selection and the [compiler policy](../../rust-toolchain.toml) for the pinned
 compiler and targets. The [CI workflow](../../.github/workflows/ci.yml) owns the
 native host matrix.
 
-On 2026-12-03, batch `batch-JhNYc6aF` published Metrics 0.30.28 and Logging
-0.26.5 with registry archive and tagged-source verification. Use the
-[group ledgers](../../CHANGELOG.md) for package versions and the
-[receipt index](../evidence/releases/README.md) for historical delivery evidence.
+Use the [group ledgers](../../CHANGELOG.md) for the version and changes in each
+release and the [receipt index](../evidence/releases/README.md) for historical
+delivery evidence.
 
 ## Ownership and qualification limits
 

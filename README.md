@@ -35,13 +35,10 @@ ic-metrics = "0.30"
 ic-logging = "0.26"
 ```
 
-Enable `recording` for bounded Metrics retention. Metrics follows
-the [0.29 instrumentation boundary](releases/metrics/0.29.md): no general numeric
-helpers or recorder Serde traits. Governed storage uses explicit restoration;
-Canic's adapter owns report DTOs, validation, Wire schemas and generated clients.
-The [API inventory](docs/architecture/metrics-api.md) and [Logging contract](docs/architecture/logging.md)
-describe current behavior. Earlier migration guides retain their recorded scope
-and are grouped in the [documentation index](docs/README.md#earlier-contracts).
+Enable `recording` for bounded Metrics retention. The
+[Metrics API inventory](docs/architecture/metrics-api.md) covers recorder types,
+overflow semantics and restoration. The [Logging contract](docs/architecture/logging.md)
+covers heap retention, paging and checkpoints.
 
 Governed persistence belongs at the Storage integration boundary. Logging's
 passive checkpoints carry validated state, and the heap engine has no storage

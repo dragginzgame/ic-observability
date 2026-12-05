@@ -51,7 +51,7 @@ make toko-tooling-update
 
 Review the lockfile and preview before applying the update. The update installs
 the selected snapshot and prepares and checks the tools. Use the
-[upstream installation guide](https://github.com/dragginzgame/toko-tooling/blob/52f51d71962b98f6fd2e4b01892288ad4a78159b/docs/adoption/consuming-snapshots.md#initial-snapshot)
+[upstream installation guide](https://github.com/dragginzgame/toko-tooling/blob/4db5c62e6b24228278319c264ebba0d6d3d96fa6/docs/adoption/consuming-snapshots.md#initial-snapshot)
 for first-time wiring in a repository. Local CI and release callers set
 `VALIDATION_REPOSITORY_ROOT` to the consumer checkout.
 
@@ -74,10 +74,10 @@ Managed tooling lives under `vendor/toko-tooling/`, with
 updates and `make tools-check check-pins` for admission. Tool-store maintenance
 and retention follow the [shared guide](https://github.com/dragginzgame/toko-tooling/blob/0ac9269cfb3084826df233bfbb187aa57093b5c2/docs/tools/tool-store-maintenance.md).
 
-Use the [toko-cloc launcher](https://github.com/dragginzgame/toko-tooling/blob/52f51d71962b98f6fd2e4b01892288ad4a78159b/docs/fleet/fleet-tools.md#cargo-workspace-loc-report)
-from this checkout. `toko-cloc -d 1` shows package rows,
-`toko-cloc -d 1 ic-metrics::recording` selects one module, and
-`toko-cloc --docs .` ranks tracked Markdown by nonblank lines.
+Use the [tcloc launcher](https://github.com/dragginzgame/toko-tooling/blob/4db5c62e6b24228278319c264ebba0d6d3d96fa6/docs/fleet/fleet-tools.md#cargo-workspace-loc-report)
+from this checkout. `tcloc -d 1` shows package rows,
+`tcloc -d 1 ic-metrics::recording` selects one module, and
+`tcloc --docs .` ranks tracked Markdown by nonblank lines.
 
 Rust 1.100.0 is both the supported minimum and exact development/release compiler,
 as selected in [#134 — Adopt Rust 1.100.0 and the common lint policy](https://github.com/dragginzgame/ic-observability/issues/134).
@@ -247,10 +247,12 @@ declaration inventories. The production-dependency gate runs it once alongside
 the local, stricter no-production-dependencies policy. Cargo metadata catches
 renamed packages and all declaration kinds; source checking covers literal codec
 imports/re-exports but cannot resolve arbitrary aliases, macros or generated strings.
-The retained-client generator also checks each independently resolved workspace
-and its generated Rust roots before running its public contract tests. There are
-no current browser roots or other independently maintained Cargo workspaces;
-the retired Wire fixture directories contain historical guides only. Other
+The workspace checks cover `crates/ic-metrics` and `crates/ic-logging`. The
+retained-client fixture uses the test sources in
+[`scripts/release/fixtures/retained-consumer/tests`](../../scripts/release/fixtures/retained-consumer/tests)
+to qualify each package in an independently resolved Cargo workspace. It checks
+the generated workspace and Rust sources before running the public contract tests.
+Other
 synthetic release/declaration fixtures substitute product behavior and do not
 establish native codec or platform acceptance. New executable roots need explicit
 coverage; passing these checks is not proof of byte/protocol compatibility.

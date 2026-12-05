@@ -5,6 +5,21 @@ Shared Metrics/Logging release history through 0.23.0 remains once in the
 [shared historical ledger](../history.md#0230---2026-10-31).
 Metrics and Logging each own their package version and release notes.
 
+## [0.30.30]
+
+### 📚 Documentation
+
+- Retire the 0.18–0.23 integration guides and direct readers to the current
+  recorder and checkpoint contracts. [Observability #148 — Retire historical 0.18–0.23 migration guides from current integration docs](https://github.com/dragginzgame/ic-observability/issues/148)
+- Direct integrations to the Metrics API inventory and describe the current
+  retained-client checks. Archive the 0.24–0.29 transition guides. [Observability #149 — Separate retired Wire fixtures and Metrics release-line instructions from current guidance](https://github.com/dragginzgame/ic-observability/issues/149)
+
+### 🛠️ Tooling
+
+- Adopt Toko Tooling 0.48.3 and update the line-count command to `tcloc`.
+- Retain IC Build 0.83.0 until release-editor qualification of 0.87.8. Defer
+  cargo-sort 2.1.5 and cargo-sort-derives 0.16.0 to formatting-tool qualification.
+
 ## [0.30.29] - 2026-12-04
 
 ### 📚 Documentation
@@ -632,7 +647,7 @@ Metrics and Logging each own their package version and release notes.
   averaging and report-query APIs, and recorder Serde traits. Canic's metrics
   adapter owns report DTOs and the shared endpoint; governed storage uses the
   explicit persistence restoration contract. Preserve recording/overflow/reset
-  semantics and storage-owned retained formats. See the [migration guide](0.29.md).
+  semantics and storage-owned retained formats. See the [migration guide](https://github.com/dragginzgame/ic-observability/blob/2f598846806d2cb4920dd944ab251e69c95ed907/releases/metrics/0.29.md).
   [#130 — Restrict Metrics to instrumentation](https://github.com/dragginzgame/ic-observability/issues/130).
 
 ## [0.28.2] - 2026-11-03
@@ -660,7 +675,7 @@ Metrics and Logging each own their package version and release notes.
 - Remove `native-wire` and Metrics-owned Wire metadata. Services own report DTOs,
   schemas and generated clients; Metrics retains validated Serde and arithmetic
   without a Wire/Platform dependency. Remove feature forwarding and migrate
-  enclosing report schemas through the [0.28 guide](0.28.md).
+  enclosing report schemas through the [0.28 guide](https://github.com/dragginzgame/ic-observability/blob/2f598846806d2cb4920dd944ab251e69c95ed907/releases/metrics/0.28.md).
   [#128 — Remove Metrics' Wire metadata dependency](https://github.com/dragginzgame/ic-observability/issues/128).
 
 ### 🧹 Cleanup
@@ -696,7 +711,7 @@ Metrics and Logging each own their package version and release notes.
 - Select Wire 0.15 for native report metadata. Schema consumers must align
   Metrics and Wire together; Principal/Account reports use canonical Types 0.17
   or Platform 0.18 re-exports. Arithmetic, schemas, encoded bytes and the Rust
-  1.99.1 floor are unchanged. See the [migration guide](0.27.md).
+  1.99.1 floor are unchanged. See the [migration guide](https://github.com/dragginzgame/ic-observability/blob/2f598846806d2cb4920dd944ab251e69c95ed907/releases/metrics/0.27.md).
 
 ## [0.26.1] - 2026-11-02
 
@@ -717,7 +732,7 @@ Metrics and Logging each own their package version and release notes.
 - Require Rust 1.99.1 on native and Wasm, matching the pinned development and
   release compiler. Consolidate duplicate compiler jobs while retaining native,
   Wasm, doctest, package and consumer qualification. See the
-  [migration notes](0.26.md) and
+  [migration notes](https://github.com/dragginzgame/ic-observability/blob/2f598846806d2cb4920dd944ab251e69c95ed907/releases/metrics/0.26.md) and
   [#124 — Adopt Rust 1.99.1 and consolidate compiler qualification](https://github.com/dragginzgame/ic-observability/issues/124).
 
 ### 🧪 Testing
@@ -740,7 +755,7 @@ Metrics and Logging each own their package version and release notes.
 
 - Adopt Wire 0.14 for native measurement metadata. Schema consumers must align
   their Wire trait identity; numeric shapes, encoded bytes, Serde admission and
-  arithmetic APIs remain unchanged. See the [migration notes](0.25.md).
+  arithmetic APIs remain unchanged. See the [migration notes](https://github.com/dragginzgame/ic-observability/blob/2f598846806d2cb4920dd944ab251e69c95ed907/releases/metrics/0.25.md).
   Fix native schema composition for
   [#120 — Align native Metrics schemas with published Wire 0.14](https://github.com/dragginzgame/ic-observability/issues/120).
 
@@ -819,7 +834,7 @@ Metrics and Logging each own their package version and release notes.
 - Adopt published Wire/Derive 0.13.2 for optional native metadata, keeping the
   canonical Types 0.15 pairing, Rust 1.91 floor, schemas, bytes and arithmetic-only
   feature isolation unchanged. Existing Wire 0.13 consumers remain compatible;
-  no endpoint integration is added. See [the pairing guide](0.24.md).
+  no endpoint integration is added. See [the pairing guide](https://github.com/dragginzgame/ic-observability/blob/2f598846806d2cb4920dd944ab251e69c95ed907/releases/metrics/0.24.md).
 - Use conservative documentation-only CI while retaining stable check names and
   complete release gates ([#107 — Adopt conservative documentation-only CI selection](https://github.com/dragginzgame/ic-observability/issues/107)).
   The required Shared helpers are adopted from committed 0.27.23.
@@ -854,7 +869,7 @@ Metrics and Logging each own their package version and release notes.
   schemas with canonical Platform Types 0.15. Native schema consumers must select
   matching Metrics/Wire identities. Arithmetic, typed errors, schema shapes and
   encoded bytes are unchanged; minimal arithmetic and Wasm stay independent of
-  Wire, Platform and endpoints. See [migration](0.24.md).
+  Wire, Platform and endpoints. See [migration](https://github.com/dragginzgame/ic-observability/blob/2f598846806d2cb4920dd944ab251e69c95ed907/releases/metrics/0.24.md).
 
 ## [0.23.2] - 2026-10-31
 

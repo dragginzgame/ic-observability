@@ -3,8 +3,7 @@
 Metrics no longer depends on Wire or Platform. Native metadata was removed in
 0.28 and recorder Serde/report arithmetic in 0.29. Canic's adapter and endpoint
 consumers own report DTOs, validation, schemas, bindings and integration stacks.
-See the [0.28](../../releases/metrics/0.28.md) and
-[0.29](../../releases/metrics/0.29.md) migration guides for the current boundary.
+See the [Metrics API inventory](../architecture/metrics-api.md) for the current boundary.
 
 ## Historical qualification
 

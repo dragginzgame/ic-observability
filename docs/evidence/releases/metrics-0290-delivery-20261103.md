@@ -22,7 +22,7 @@ consumer was edited or released.
 
 The [API inventory](../../architecture/metrics-api.md) accounts for the retained instrumentation
 and governed persistence surface, removed arithmetic/report APIs and consumer
-repairs. The [migration guide](../../../releases/metrics/0.29.md) describes the
+repairs. The [migration guide](https://github.com/dragginzgame/ic-observability/blob/2f598846806d2cb4920dd944ab251e69c95ed907/releases/metrics/0.29.md) describes the
 breaking source cut. Recorder Serde is removed; production graphs are dependency-free.
 Storage retains its durable encoding and owns real retained-format qualification.
 

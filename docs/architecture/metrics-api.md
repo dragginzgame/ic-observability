@@ -4,9 +4,7 @@ This inventory implements the maintainer decision in
 [#130 — Restrict Metrics to instrumentation](https://github.com/dragginzgame/ic-observability/issues/130).
 The inventory describes the current Metrics API for the Canic application tree.
 General arithmetic, statistics, numeric validation and report decoding belong to
-their consumers. For the 0.29 transition, see the
-[migration guide](../../releases/metrics/0.29.md) and
-[delivery receipt](../evidence/releases/metrics-0290-delivery-20261103.md).
+their consumers.
 
 ## Retained public API
 
@@ -141,16 +139,8 @@ recording, caps/actual overflow, typed corruption refusal and bounded omission/
 reset behavior. Existing restoration oracles and recording models remain.
 Native/Wasm graph checks exclude every external normal/build dependency.
 
-The 0.29 transition ran on Linux x86_64 with Rust 1.99.1. It passed 50 Metrics library
-tests (including restoration oracles and the recording model), three external
-persistence/recording tests, five positive doctests and 30 compile-fail doctests.
-Native all-target/all-feature and Wasm library Clippy passed with warnings denied.
-The four production feature/target graphs admitted no external dependencies;
-fixed recording linked for Wasm without std or a global allocator. Declaration
-admission and its corruption/dependency fixtures passed. Rustdoc with warnings
-denied, documentation links and diff checks passed. Logs are retained under
-`target/issue-130/`. The only lock changes prune unused JSON support and Serde's
-derive edge; retained dependency versions/checksums are unchanged.
+The [0.29 delivery receipt](../evidence/releases/metrics-0290-delivery-20261103.md)
+records the compiler, checks and results for that transition.
 
 No automatic fleet/full matrix, publication, retained-data migration or sibling
 acceptance is implied. No owner-local rounding implementation was changed here;

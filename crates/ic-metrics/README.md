@@ -8,11 +8,8 @@ Backup, Blob and participating libraries. Metrics records observations and track
 overflow; Canic's metrics adapter owns reporting DTOs, Wire/TypeScript projection
 and the shared reporting endpoint. Report readers do not need Metrics.
 
-Metrics 0.29 applies the breaking instrumentation boundary in
-[#130 — Restrict Metrics to instrumentation](https://github.com/dragginzgame/ic-observability/issues/130).
-It is not a general arithmetic, statistics, formatting or numeric-validation
-library. Published 0.28 releases retain their earlier API; see the
-[migration guide](https://github.com/dragginzgame/ic-observability/blob/main/releases/metrics/0.29.md).
+For recorder types, feature flags and restoration functions, see the
+[Metrics API inventory](https://github.com/dragginzgame/ic-observability/blob/main/docs/architecture/metrics-api.md).
 
 ```rust
 use ic_metrics::{MeasurementAggregate, MeasurementCounter};
@@ -90,8 +87,7 @@ of retained counters, aggregates, summaries and histograms. Storage owns durable
 encoding/bytes, governed allocation, namespace/configuration identity, continuity,
 checkpoint cadence and same-release reopening. Public raw constructors and
 transport reconstruction are absent; restoration never infers lost provenance.
-See the [complete API inventory](https://github.com/dragginzgame/ic-observability/blob/main/docs/architecture/metrics-api.md)
-and [compiled application guide](https://github.com/dragginzgame/ic-observability/blob/main/crates/ic-metrics/src/application.md).
+See the [compiled application guide](https://github.com/dragginzgame/ic-observability/blob/main/crates/ic-metrics/src/application.md) for recording examples.
 
 Rust 1.100.0 is the floor and pinned compiler on native and Wasm. Focused checks:
 

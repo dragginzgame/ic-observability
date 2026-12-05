@@ -26,7 +26,7 @@ facade 0.15.2. These integration suppliers remain outside Metrics' production
 and arithmetic-only graphs. Library APIs, arithmetic, schemas, encoded bytes
 and Logging's dependency-free engine are unchanged. The
 [Wire receipt](wire-0132.md) records supplier identities and focused qualification;
-the [pairing guide](../../../releases/metrics/0.24.md) describes consumer adoption.
+the [pairing guide](https://github.com/dragginzgame/ic-observability/blob/2f598846806d2cb4920dd944ab251e69c95ed907/releases/metrics/0.24.md) describes consumer adoption.
 Tooling's native metadata consumers can select published Metrics 0.24.3 with
 Wire 0.13.2; no paired Logging release is required for that integration.
 Downstream hosts still own their schema/runtime qualification.

@@ -22,7 +22,7 @@ catalog alias, lock entry and dated ledger advance in that transaction.
 Metrics now owns arithmetic and validated Serde without Wire/Platform dependencies.
 There is no default feature or `native-wire` feature/trait implementation.
 Services own report DTOs, schema generation, codecs and generated clients.
-The [0.28 migration](../../../releases/metrics/0.28.md) documents the breaking removal,
+The [0.28 migration](https://github.com/dragginzgame/ic-observability/blob/2f598846806d2cb4920dd944ab251e69c95ed907/releases/metrics/0.28.md) documents the breaking removal,
 preserved numeric representations/admission and coordinated consumer actions.
 No storage reset, compatibility shim, integration crate or sibling edit was added.
 

@@ -26,10 +26,10 @@ Logging owns bounded append admission, UTF-8 truncation, explicit age-retention
 batches and scan-bounded cursor pages. Callers supply time and choose limits,
 labels, authorization, scheduling and instance identity. Paging borrows retained
 rows rather than copying the complete history or computing an exact match total.
-The [0.18 contract](../migrations/0.18.md) adds a combined retained-text budget,
-append receipts and explicit topic presence matching. The budget counts text
-payload, not all heap costs; count and byte pressure evict oldest rows.
-`visit_page` provides the same bounded scan without a result collection.
+With `Limits`, append evicts oldest rows to satisfy both row count and total
+retained text bytes. Its receipt reports the sequence, truncation and eviction
+count. See the [Logging usage guide](../../crates/ic-logging/README.md) for
+topic matching, visitor callbacks and cursor continuation.
 
 The retained-byte configuration charges each row a fixed 96 bytes for metadata
 plus the retained UTF-8 bytes of labels and truncated messages. It uses one
@@ -63,7 +63,10 @@ No prior stable format is imported or migrated by the heap engine.
 Durable checkpoint integration belongs at the Storage boundary. Hosts load a
 log, call the heap engine's append/prune/page operations and save at explicit
 checkpoint boundaries. Consult the [current IC Storage contract](https://github.com/dragginzgame/ic-storage)
-before selecting an integration. `ic-logging-storage` refers to a historical adapter.
+before selecting an integration. For existing installations, identify the stored
+format before changing checkpoint limits. The host owns the transition or
+retirement decision for retained bytes. A decoder must never infer a missing
+budget or silently reset a log. `ic-logging-storage` refers to a historical adapter.
 
 The original adapter qualification and publication integration are recorded in
 the former Persistence repository:

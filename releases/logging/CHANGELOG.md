@@ -6,6 +6,20 @@ Shared Metrics/Logging release history through 0.23.0 remains once in the
 Logging's independent release series begins at 0.23.1. Future Logging notes
 belong here.
 
+## [0.26.7]
+
+### 📚 Documentation
+
+- Retire the 0.18–0.23 integration guides and direct readers to the current
+  recorder and checkpoint contracts. [Observability #148 — Retire historical 0.18–0.23 migration guides from current integration docs](https://github.com/dragginzgame/ic-observability/issues/148)
+- Preserve the 0.24 compiler migration guide with its historical release notes. [Observability #149 — Separate retired Wire fixtures and Metrics release-line instructions from current guidance](https://github.com/dragginzgame/ic-observability/issues/149)
+
+### 🛠️ Tooling
+
+- Adopt Toko Tooling 0.48.3 and update the line-count command to `tcloc`.
+- Retain IC Build 0.83.0 until release-editor qualification of 0.87.8. Defer
+  cargo-sort 2.1.5 and cargo-sort-derives 0.16.0 to formatting-tool qualification.
+
 ## [0.26.6] - 2026-12-04
 
 ### 📚 Documentation
@@ -664,7 +678,7 @@ belong here.
 - Require Rust 1.99.1 on native and Wasm, matching the pinned development and
   release compiler. Consolidate duplicate compiler jobs while retaining native,
   Wasm, doctest, package and consumer qualification. See the
-  [migration notes](0.24.md) and
+  [migration notes](https://github.com/dragginzgame/ic-observability/blob/2f598846806d2cb4920dd944ab251e69c95ed907/releases/logging/0.24.md) and
   [#124 — Adopt Rust 1.99.1 and consolidate compiler qualification](https://github.com/dragginzgame/ic-observability/issues/124).
 
 ## [0.23.7] - 2026-11-01

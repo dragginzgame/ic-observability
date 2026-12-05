@@ -5,8 +5,6 @@ Their library APIs, dependencies and runtime state remain independent. The root
 workspace owns dependency selection and validation tooling, with independent
 Metrics and Logging versions under [explicit release groups](../releases/independent-releases.md).
 Existing frozen Metrics evidence retains the original repository/source identities.
-The [0.18 migration guide](../migrations/0.18.md) owns the Logging source break,
-retained-data adoption boundary and new summary/histogram report contracts.
 
 | Package | Owner |
 | --- | --- |
@@ -65,12 +63,6 @@ no Serde/Wire implementation and are not transport payloads. Preserve wide total
 and explicit unavailable values; narrow conversions must not silently clip.
 Identity, units and reset continuity precede comparisons. Maxima/latest values
 cannot be subtracted; a latest timer delay is not a cohort total.
-
-The [0.29 migration](../../releases/metrics/0.29.md) removes the leaking general
-numeric and report APIs. The earlier [0.28 cut](../../releases/metrics/0.28.md) removed
-Wire metadata only; its released contracts and frozen receipts keep their scope.
-The 0.14 floating-point-statistics removal likewise remains historical evidence,
-not a reason to retain general integer reporting helpers today.
 
 ## Platform and persistence boundaries
 
